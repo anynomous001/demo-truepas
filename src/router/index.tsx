@@ -1,0 +1,77 @@
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { Landing } from '../pages/Landing';
+import { Login } from '../pages/Login';
+import { Dashboard } from '../pages/Dashboard';
+import { Locations } from '../pages/Locations';
+import { LocationDetails } from '../pages/LocationDetails';
+import { AccountDetails } from '../pages/onboarding/AccountDetails';
+import { Verification } from '../pages/onboarding/Verification';
+import { TaxValidation } from '../pages/onboarding/TaxValidation';
+import { ROUTES } from '../config/routes';
+import { useOnboardingStore } from '../stores/onboardingStore';
+
+// Navigation guard components
+const RequireVerification = () => {
+  const accountDetails = useOnboardingStore((state) => state.accountDetails);
+  
+  if (!accountDetails) {
+    return <Navigate to={ROUTES.ONBOARDING.ACCOUNT_DETAILS} replace />;
+  }
+  
+  return <Verification />;
+};
+
+const RequireTaxValidation = () => {
+  const accountDetails = useOnboardingStore((state) => state.accountDetails);
+  const verification = useOnboardingStore((state) => state.verification);
+  
+  if (!accountDetails) {
+    return <Navigate to={ROUTES.ONBOARDING.ACCOUNT_DETAILS} replace />;
+  }
+  
+  if (!verification.emailVerified || !verification.phoneVerified) {
+    return <Navigate to={ROUTES.ONBOARDING.VERIFICATION} replace />;
+  }
+  
+  return <TaxValidation />;
+};
+
+export const router = createBrowserRouter([
+  {
+    path: ROUTES.HOME,
+    element: <Landing />,
+  },
+  {
+    path: ROUTES.LOGIN,
+    element: <Login />,
+  },
+  {
+    path: ROUTES.DASHBOARD,
+    element: <Dashboard />,
+  },
+  {
+    path: ROUTES.LOCATIONS,
+    element: <Locations />,
+  },
+  {
+    path: ROUTES.LOCATION_DETAILS,
+    element: <LocationDetails />,
+  },
+  {
+    path: ROUTES.ONBOARDING.ROOT,
+    element: <Navigate to={ROUTES.ONBOARDING.ACCOUNT_DETAILS} replace />,
+  },
+  {
+    path: ROUTES.ONBOARDING.ACCOUNT_DETAILS,
+    element: <AccountDetails />,
+  },
+  {
+    path: ROUTES.ONBOARDING.VERIFICATION,
+    element: <RequireVerification />,
+  },
+  {
+    path: ROUTES.ONBOARDING.TAX_VALIDATION,
+    element: <RequireTaxValidation />,
+  },
+]);
+
