@@ -1,10 +1,10 @@
-import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   Settings,
   Plus,
   MapPin,
-  User,
   Clock,
   Calendar,
   TrendingUp,
@@ -20,8 +20,8 @@ import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
+import { EditLocationModal } from '../components/location/EditLocationModal';
 import { ROUTES } from '../config/routes';
-import { cn } from '../lib/utils';
 
 interface Terminal {
   id: string;
@@ -33,7 +33,7 @@ interface Terminal {
 }
 
 export const LocationDetails = (): JSX.Element => {
-  const { id } = useParams<{ id: string }>();
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   // Mock data - in real app, this would come from API based on id
   const location = {
@@ -47,12 +47,13 @@ export const LocationDetails = (): JSX.Element => {
       avatar: 'SJ',
     },
     timezone: 'Pacific Time (UTC-8)',
-    operatingHours: 'Mon-Fri, 8:00 AM - 6:00 PM',
+    operatingHours: '09:00 AM - 05:00 PM',
     totalScans: 1240,
     scansTrend: 12,
     successRate: 98.5,
     activeTerminals: 4,
     totalTerminals: 4,
+    expectedDailyVolume: 500,
   };
 
   const terminals: Terminal[] = [
@@ -157,7 +158,11 @@ export const LocationDetails = (): JSX.Element => {
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <Button variant="secondary" className="flex items-center gap-2">
+              <Button
+                variant="secondary"
+                className="flex items-center gap-2"
+                onClick={() => setIsEditModalOpen(true)}
+              >
                 <Settings size={16} />
                 Settings
               </Button>
@@ -367,6 +372,31 @@ export const LocationDetails = (): JSX.Element => {
           </Card>
         </div>
       </div>
+
+      {/* Edit Location Modal */}
+      <EditLocationModal
+        open={isEditModalOpen}
+        onClose={() => setIsEditModalOpen(false)}
+        onSubmit={(data) => {
+          console.log('Updated location data:', data);
+          // TODO: Update location in store/API
+        }}
+        onDisable={() => {
+          console.log('Disable location');
+          // TODO: Handle location disable
+          setIsEditModalOpen(false);
+        }}
+        location={{
+          name: location.name,
+          address: location.address,
+          city: 'San Francisco',
+          state: 'CA',
+          postalCode: '94107',
+          country: 'US',
+          expectedDailyVolume: location.expectedDailyVolume,
+          operatingHours: location.operatingHours,
+        }}
+      />
     </DashboardLayout>
   );
 };

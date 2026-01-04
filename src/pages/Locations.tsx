@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Plus,
   Download,
@@ -38,9 +38,19 @@ interface Location {
 }
 
 export const Locations = (): JSX.Element => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [currentPage, setCurrentPage] = useState(1);
   const [isAddLocationModalOpen, setIsAddLocationModalOpen] = useState(false);
   const locationsPerPage = 6;
+
+  // Check for add location trigger from URL
+  useEffect(() => {
+    if (searchParams.get('add') === 'true') {
+      setIsAddLocationModalOpen(true);
+      // Remove the query parameter
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   const locations: Location[] = [
     {
@@ -116,24 +126,28 @@ export const Locations = (): JSX.Element => {
       case 'active':
         return {
           border: 'border-green-500',
+          bg: 'bg-green-500',
           dot: 'bg-green-500',
           text: 'text-green-500',
         };
       case 'maintenance':
         return {
           border: 'border-yellow-500',
+          bg: 'bg-yellow-500',
           dot: 'bg-yellow-500',
           text: 'text-yellow-500',
         };
       case 'inactive':
         return {
           border: 'border-gray-500',
+          bg: 'bg-gray-500',
           dot: 'bg-gray-500',
           text: 'text-gray-500',
         };
       default:
         return {
           border: 'border-gray-500',
+          bg: 'bg-gray-500',
           dot: 'bg-gray-500',
           text: 'text-gray-500',
         };
@@ -249,8 +263,11 @@ export const Locations = (): JSX.Element => {
                   className="block"
                 >
                   <Card
-                    className={cn('border-2 relative cursor-pointer hover:border-primary/50 transition-colors', statusColors.border)}
+                    className={cn('border border-border relative cursor-pointer hover:border-primary/50 transition-colors overflow-hidden')}
                   >
+                    {/* Vertical Accent Bar */}
+                    <div className={cn('absolute left-0 top-0 bottom-0 w-1', statusColors.bg)}></div>
+
                     {/* More Options Button */}
                     <button
                       className="absolute top-4 right-4 p-1 text-text-secondary hover:text-text-primary z-10"

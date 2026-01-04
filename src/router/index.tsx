@@ -4,6 +4,9 @@ import { Login } from '../pages/Login';
 import { Dashboard } from '../pages/Dashboard';
 import { Locations } from '../pages/Locations';
 import { LocationDetails } from '../pages/LocationDetails';
+import { DeviceHub } from '../pages/DeviceHub';
+import { TeamManagement } from '../pages/TeamManagement';
+import { MemberDetails } from '../pages/MemberDetails';
 import { AccountDetails } from '../pages/onboarding/AccountDetails';
 import { Verification } from '../pages/onboarding/Verification';
 import { TaxValidation } from '../pages/onboarding/TaxValidation';
@@ -56,6 +59,18 @@ export const router = createBrowserRouter([
   {
     path: ROUTES.LOCATION_DETAILS,
     element: <LocationDetails />,
+  },
+  {
+    path: ROUTES.DEVICE_HUB,
+    element: <DeviceHub />,
+  },
+  {
+    path: ROUTES.TEAM_MANAGEMENT,
+    element: <TeamManagement />,
+  },
+  {
+    path: ROUTES.MEMBER_DETAILS,
+    element: <MemberDetails />,
   },
   {
     path: ROUTES.ONBOARDING.ROOT,

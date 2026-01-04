@@ -4,6 +4,9 @@ export const ROUTES = {
   DASHBOARD: '/dashboard',
   LOCATIONS: '/locations',
   LOCATION_DETAILS: '/locations/:id',
+  DEVICE_HUB: '/devices',
+  TEAM_MANAGEMENT: '/team',
+  MEMBER_DETAILS: '/team/:id',
   ONBOARDING: {
     ROOT: '/onboarding',
     ACCOUNT_DETAILS: '/onboarding/account-details',

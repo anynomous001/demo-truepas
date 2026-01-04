@@ -76,14 +76,30 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps): JSX.Element
                 <MapPin size={20} />
                 <span>Locations</span>
               </Link>
-              <button className="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-text-secondary hover:bg-card hover:text-text-primary transition-colors">
+              <Link
+                to={ROUTES.DEVICE_HUB}
+                className={cn(
+                  'w-full flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
+                  isActive(ROUTES.DEVICE_HUB)
+                    ? 'bg-primary/20 text-primary'
+                    : 'text-text-secondary hover:bg-card hover:text-text-primary'
+                )}
+              >
                 <Smartphone size={20} />
                 <span>Device Hub</span>
-              </button>
-              <button className="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-text-secondary hover:bg-card hover:text-text-primary transition-colors">
+              </Link>
+              <Link
+                to={ROUTES.TEAM_MANAGEMENT}
+                className={cn(
+                  'w-full flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
+                  isActive(ROUTES.TEAM_MANAGEMENT)
+                    ? 'bg-primary/20 text-primary'
+                    : 'text-text-secondary hover:bg-card hover:text-text-primary'
+                )}
+              >
                 <Users size={20} />
                 <span>Team Management</span>
-              </button>
+              </Link>
             </div>
           </div>
 

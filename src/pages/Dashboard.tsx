@@ -1,3 +1,4 @@
+import { useNavigate, Link } from 'react-router-dom';
 import {
   UserPlus,
   Plus,
@@ -16,9 +17,19 @@ import {
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
+import { ROUTES } from '../config/routes';
 import { cn } from '../lib/utils';
 
 export const Dashboard = (): JSX.Element => {
+  const navigate = useNavigate();
+
+  const handleInviteMember = () => {
+    navigate(`${ROUTES.TEAM_MANAGEMENT}?invite=true`);
+  };
+
+  const handleAddLocation = () => {
+    navigate(`${ROUTES.LOCATIONS}?add=true`);
+  };
 
   const locations = [
     {
@@ -131,7 +142,12 @@ export const Dashboard = (): JSX.Element => {
                 <p className="text-text-secondary mt-1">Real-time operational status for Oct 24, 2023.</p>
               </div>
               <div className="flex gap-3">
-                <Button variant="secondary" size="sm" className="flex items-center gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="flex items-center gap-2"
+                  onClick={handleInviteMember}
+                >
                   <UserPlus size={16} />
                   Invite Member
                 </Button>
@@ -139,7 +155,11 @@ export const Dashboard = (): JSX.Element => {
                   <Plus size={16} />
                   Add Terminal
                 </Button>
-                <Button size="sm" className="flex items-center gap-2">
+                <Button
+                  size="sm"
+                  className="flex items-center gap-2"
+                  onClick={handleAddLocation}
+                >
                   <MapPinIcon size={16} />
                   Add Location
                 </Button>
@@ -159,7 +179,7 @@ export const Dashboard = (): JSX.Element => {
                       <span>↑ 12% vs last week</span>
                     </div>
                   </div>
-                  <div className="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
                     <Users className="w-6 h-6 text-blue-500" />
                   </div>
                 </div>
@@ -223,10 +243,13 @@ export const Dashboard = (): JSX.Element => {
                 <Card>
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="text-lg font-semibold text-text-primary">Location Performance</h3>
-                    <button className="text-sm text-primary hover:underline flex items-center gap-1">
+                    <Link
+                      to={ROUTES.LOCATIONS}
+                      className="text-sm text-primary hover:underline flex items-center gap-1"
+                    >
                       View All Locations
                       <ArrowRight size={14} />
-                    </button>
+                    </Link>
                   </div>
 
                   <div className="overflow-x-auto">
