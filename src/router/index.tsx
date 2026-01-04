@@ -5,8 +5,10 @@ import { Dashboard } from '../pages/Dashboard';
 import { Locations } from '../pages/Locations';
 import { LocationDetails } from '../pages/LocationDetails';
 import { DeviceHub } from '../pages/DeviceHub';
+import { DeviceDetails } from '../pages/DeviceDetails';
 import { TeamManagement } from '../pages/TeamManagement';
 import { MemberDetails } from '../pages/MemberDetails';
+import { Settings } from '../pages/Settings';
 import { AccountDetails } from '../pages/onboarding/AccountDetails';
 import { Verification } from '../pages/onboarding/Verification';
 import { TaxValidation } from '../pages/onboarding/TaxValidation';
@@ -65,12 +67,20 @@ export const router = createBrowserRouter([
     element: <DeviceHub />,
   },
   {
+    path: ROUTES.DEVICE_DETAILS,
+    element: <DeviceDetails />,
+  },
+  {
     path: ROUTES.TEAM_MANAGEMENT,
     element: <TeamManagement />,
   },
   {
     path: ROUTES.MEMBER_DETAILS,
     element: <MemberDetails />,
+  },
+  {
+    path: ROUTES.SETTINGS,
+    element: <Settings />,
   },
   {
     path: ROUTES.ONBOARDING.ROOT,

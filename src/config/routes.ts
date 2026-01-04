@@ -5,8 +5,10 @@ export const ROUTES = {
   LOCATIONS: '/locations',
   LOCATION_DETAILS: '/locations/:id',
   DEVICE_HUB: '/devices',
+  DEVICE_DETAILS: '/devices/:id',
   TEAM_MANAGEMENT: '/team',
   MEMBER_DETAILS: '/team/:id',
+  SETTINGS: '/settings',
   ONBOARDING: {
     ROOT: '/onboarding',
     ACCOUNT_DETAILS: '/onboarding/account-details',

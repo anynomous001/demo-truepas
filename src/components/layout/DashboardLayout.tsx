@@ -112,10 +112,18 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps): JSX.Element
                 <BarChart3 size={20} />
                 <span>Reports & Analytics</span>
               </button>
-              <button className="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-text-secondary hover:bg-card hover:text-text-primary transition-colors">
+              <Link
+                to={ROUTES.SETTINGS}
+                className={cn(
+                  'w-full flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
+                  isActive(ROUTES.SETTINGS)
+                    ? 'bg-primary/20 text-primary'
+                    : 'text-text-secondary hover:bg-card hover:text-text-primary'
+                )}
+              >
                 <Settings size={20} />
                 <span>Settings</span>
-              </button>
+              </Link>
               <button className="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-text-secondary hover:bg-card hover:text-text-primary transition-colors">
                 <HelpCircle size={20} />
                 <span>Support</span>
