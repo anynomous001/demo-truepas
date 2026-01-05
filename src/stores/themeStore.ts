@@ -17,20 +17,23 @@ const initializeTheme = () => {
   return theme;
 };
 
+// Single source of truth for theme
+const applyTheme = (theme: Theme) => {
+  document.documentElement.classList.remove('light', 'dark');
+  document.documentElement.classList.add(theme);
+  localStorage.setItem('theme', theme);
+};
+
 export const useThemeStore = create<ThemeState>((set) => ({
-  theme: initializeTheme(),
+  theme: initializeTheme(), // Runs once on store creation
   setTheme: (theme) => {
+    applyTheme(theme);
     set({ theme });
-    document.documentElement.classList.remove('light', 'dark');
-    document.documentElement.classList.add(theme);
-    localStorage.setItem('theme', theme);
   },
   toggleTheme: () => {
     set((state) => {
       const newTheme = state.theme === 'light' ? 'dark' : 'light';
-      document.documentElement.classList.remove('light', 'dark');
-      document.documentElement.classList.add(newTheme);
-      localStorage.setItem('theme', newTheme);
+      applyTheme(newTheme);
       return { theme: newTheme };
     });
   },
