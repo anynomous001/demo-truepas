@@ -8,7 +8,15 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     return (
       <div
         ref={ref}
-        className={cn('rounded-xl border border-border bg-card p-6', className)}
+        className={cn(
+          'rounded-xl border p-6',
+          // Light mode - normal card
+          'bg-card border-border',
+          // Dark mode - glassmorphism effect
+          'dark:bg-white/5 dark:backdrop-blur-md dark:border-white/10',
+          'dark:shadow-lg dark:shadow-black/20',
+          className
+        )}
         {...props}
       >
         {children}

@@ -249,8 +249,18 @@ export const Locations = (): JSX.Element => {
 
           {/* Location Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {currentLocations.map((location) => {
+            {currentLocations.map((location, index) => {
               const statusColors = getStatusColor(location.status);
+              // Different glass shades for variety - using different opacity levels
+              const glassShades = [
+                'bg-black/20 backdrop-blur-md border-white/10',
+                'bg-black/25 backdrop-blur-md border-white/15',
+                'bg-black/30 backdrop-blur-md border-white/20',
+                'bg-black/20 backdrop-blur-md border-white/10',
+                'bg-black/25 backdrop-blur-md border-white/15',
+                'bg-black/30 backdrop-blur-md border-white/20',
+              ];
+              const glassClass = glassShades[index % glassShades.length];
               return (
                 <Link
                   key={location.id}
@@ -258,7 +268,13 @@ export const Locations = (): JSX.Element => {
                   className="block"
                 >
                   <Card
-                    className={cn('border border-border relative cursor-pointer hover:border-primary/50 transition-colors overflow-hidden')}
+                    className={cn(
+                      'relative cursor-pointer transition-all duration-300 overflow-hidden',
+                      '!bg-transparent backdrop-blur-md',
+                      glassClass,
+                      'hover:!bg-black/35 hover:border-white/25 hover:shadow-xl hover:shadow-black/20',
+                      'dark:!bg-black/40 dark:border-white/10 dark:hover:!bg-black/50 dark:hover:border-white/20'
+                    )}
                   >
                     {/* Vertical Accent Bar */}
                     <div className={cn('absolute left-0 top-0 bottom-0 w-1', statusColors.bg)}></div>
@@ -303,7 +319,7 @@ export const Locations = (): JSX.Element => {
                     </div>
 
                     {/* Metrics */}
-                    <div className="grid grid-cols-3 gap-4 pt-4 border-t border-border">
+                    <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/10 dark:border-white/20">
                       <div>
                         <div className="flex items-center gap-1 mb-1">
                           <Wifi className="w-4 h-4 text-text-secondary" />
