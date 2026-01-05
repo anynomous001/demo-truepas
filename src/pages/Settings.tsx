@@ -13,11 +13,18 @@ import {
   Phone,
   MapPin,
   Save,
+  Key,
+  CheckCircle2,
+  ArrowRight,
+  RotateCcw,
+  AlertTriangle,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { FormInput } from '../components/forms/FormField';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
+import { ChangeEmailModal } from '../components/settings/ChangeEmailModal';
+import { ChangePasswordModal } from '../components/settings/ChangePasswordModal';
 import { cn } from '../lib/utils';
 
 type SettingsTab = 'business-profile' | 'account-security' | 'billing';
@@ -37,6 +44,8 @@ type BusinessProfileFormData = z.infer<typeof businessProfileSchema>;
 export const Settings = (): JSX.Element => {
   const [activeTab, setActiveTab] = useState<SettingsTab>('business-profile');
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
+  const [isChangeEmailModalOpen, setIsChangeEmailModalOpen] = useState(false);
+  const [isChangePasswordModalOpen, setIsChangePasswordModalOpen] = useState(false);
 
   const {
     register,
@@ -333,14 +342,128 @@ export const Settings = (): JSX.Element => {
             </form>
           )}
 
+          {/* Account Security Content */}
+          {activeTab === 'account-security' && (
+            <div className="space-y-6">
+              {/* Header */}
+              <div className="space-y-2">
+                <h2 className="text-2xl font-semibold text-text-primary">Account Security</h2>
+                <p className="text-text-secondary">
+                  Manage your sign-in credentials and review active sessions to ensure your account remains secure.
+                </p>
+              </div>
+
+              {/* Email Address Section */}
+              <div className="rounded-lg border border-border bg-card p-6">
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 rounded-full bg-background flex items-center justify-center">
+                        <Mail className="w-5 h-5 text-text-secondary" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-text-secondary uppercase tracking-wide">
+                          EMAIL ADDRESS
+                        </p>
+                        <div className="flex items-center gap-2 mt-1">
+                          <p className="text-base font-medium text-text-primary">alice@company.com</p>
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-green-500/20 text-green-500 border border-green-500/50">
+                            <CheckCircle2 className="w-3 h-3" />
+                            VERIFIED
+                          </span>
+                        </div>
+                        <p className="text-sm text-text-secondary mt-2">
+                          Used for sign-in and security alerts.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <Button
+                    variant="secondary"
+                    className="flex items-center gap-2"
+                    onClick={() => setIsChangeEmailModalOpen(true)}
+                  >
+                    Change Email
+                    <ArrowRight size={16} />
+                  </Button>
+                </div>
+              </div>
+
+              {/* Password Section */}
+              <div className="rounded-lg border border-border bg-card p-6">
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 rounded-full bg-background flex items-center justify-center">
+                        <Key className="w-5 h-5 text-text-secondary" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-text-secondary uppercase tracking-wide">
+                          PASSWORD
+                        </p>
+                        <p className="text-base font-mono text-text-primary mt-1">••••••••••••</p>
+                        <p className="text-sm text-text-secondary mt-2">
+                          Last changed: Dec 1, 2025
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <Button
+                    variant="secondary"
+                    className="flex items-center gap-2"
+                    onClick={() => setIsChangePasswordModalOpen(true)}
+                  >
+                    <RotateCcw size={16} />
+                    Change Password
+                  </Button>
+                </div>
+              </div>
+
+              {/* Important Security Notice */}
+              <div className="rounded-lg border-2 border-red-500/50 bg-red-500/10 p-4">
+                <div className="flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="text-base font-semibold text-text-primary mb-1">
+                      Important Security Notice
+                    </h3>
+                    <p className="text-sm text-text-secondary">
+                      Changing your email or password will automatically log you out of all active sessions on other devices. You will need to sign in again with your new credentials.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Placeholder for other tabs */}
-          {activeTab !== 'business-profile' && (
+          {activeTab === 'billing' && (
             <div className="py-12 text-center">
               <p className="text-text-secondary">This section is coming soon.</p>
             </div>
           )}
         </div>
       </div>
+
+      <ChangeEmailModal
+        open={isChangeEmailModalOpen}
+        onClose={() => setIsChangeEmailModalOpen(false)}
+        currentEmail="alice@company.com"
+        onEmailChanged={(newEmail) => {
+          console.log('Email changed to:', newEmail);
+          // In a real app, you'd update the email in the backend
+        }}
+      />
+
+      <ChangePasswordModal
+        open={isChangePasswordModalOpen}
+        onClose={() => setIsChangePasswordModalOpen(false)}
+        currentEmail="alice@company.com"
+        onPasswordChanged={() => {
+          console.log('Password changed successfully');
+          // In a real app, you'd handle the password change
+        }}
+      />
     </DashboardLayout>
   );
 };

@@ -25,7 +25,7 @@ interface TeamMember {
   id: string;
   name: string;
   email: string;
-  role: 'Admin' | 'Manager' | 'Viewer';
+  role: 'Admin' | 'Manager' | 'Staff';
   locations: string[];
   avatar?: string;
   initials?: string;
@@ -34,7 +34,7 @@ interface TeamMember {
 interface PendingInvitation {
   id: string;
   email: string;
-  role: 'Admin' | 'Manager' | 'Viewer';
+  role: 'Admin' | 'Manager' | 'Staff';
   expiresIn: string;
 }
 
@@ -46,7 +46,7 @@ export const TeamManagement = (): JSX.Element => {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [lastInvitationData, setLastInvitationData] = useState<{
     email: string;
-    role: 'Admin' | 'Manager' | 'Viewer';
+    role: 'Admin' | 'Manager' | 'Staff';
     locations: string[];
   } | null>(null);
 
@@ -68,7 +68,7 @@ export const TeamManagement = (): JSX.Element => {
     {
       id: '2',
       email: 'finance@company.com',
-      role: 'Viewer',
+      role: 'Staff',
       expiresIn: '5 days',
     },
     {
@@ -119,7 +119,7 @@ export const TeamManagement = (): JSX.Element => {
       id: '5',
       name: 'David Kim',
       email: 'david.k@truepas.com',
-      role: 'Viewer',
+      role: 'Staff',
       locations: ['Warehouse A'],
       avatar: 'DK',
     },
@@ -127,7 +127,7 @@ export const TeamManagement = (): JSX.Element => {
       id: '6',
       name: 'Jessica Pearson',
       email: 'j.pearson@truepas.com',
-      role: 'Viewer',
+      role: 'Staff',
       locations: ['Warehouse B'],
       avatar: 'JP',
     },
@@ -135,7 +135,7 @@ export const TeamManagement = (): JSX.Element => {
 
   const handleInviteMember = (data: {
     email: string;
-    role: 'Admin' | 'Manager' | 'Viewer';
+    role: 'Admin' | 'Manager' | 'Staff';
     locations: string[];
   }) => {
     // Add new invitation to the list (in real app, this would be an API call)
@@ -150,7 +150,7 @@ export const TeamManagement = (): JSX.Element => {
 
   const handleInviteSuccess = (data: {
     email: string;
-    role: 'Admin' | 'Manager' | 'Viewer';
+    role: 'Admin' | 'Manager' | 'Staff';
     locations: string[];
   }) => {
     // Store invitation data for success modal
@@ -181,7 +181,7 @@ export const TeamManagement = (): JSX.Element => {
         return 'bg-purple-500/20 text-purple-500 border-purple-500/50';
       case 'Manager':
         return 'bg-blue-500/20 text-blue-500 border-blue-500/50';
-      case 'Viewer':
+      case 'Staff':
         return 'bg-gray-500/20 text-gray-500 border-gray-500/50';
       default:
         return 'bg-gray-500/20 text-gray-500 border-gray-500/50';
@@ -217,7 +217,7 @@ export const TeamManagement = (): JSX.Element => {
               </p>
             </div>
             <Button
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 rounded-full"
               onClick={() => setIsInviteModalOpen(true)}
             >
               <Plus size={16} />
@@ -283,7 +283,7 @@ export const TeamManagement = (): JSX.Element => {
                   />
                 </div>
               </div>
-              <Button variant="secondary" className="flex items-center gap-2">
+              <Button variant="secondary" className="flex items-center gap-2 rounded-full">
                 <Filter size={16} />
                 Filter
               </Button>

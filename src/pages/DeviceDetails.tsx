@@ -75,10 +75,76 @@ export const DeviceDetails = (): JSX.Element => {
       status: 'Granted',
     },
     {
+      time: '10:35 AM',
+      user: { name: 'John Smith', id: '5523', avatar: 'JS' },
+      method: 'Face ID',
+      status: 'Granted',
+    },
+    {
+      time: '10:32 AM',
+      user: { name: 'Lisa Anderson', id: '7789', avatar: 'LA' },
+      method: 'QR Code',
+      status: 'Granted',
+    },
+    {
+      time: '10:28 AM',
+      user: { name: 'Robert Taylor', id: '3344', avatar: 'RT' },
+      method: 'NFC Badge',
+      status: 'Granted',
+    },
+    {
+      time: '10:25 AM',
+      user: { name: 'Maria Garcia', id: '6677', avatar: 'MG' },
+      method: 'Fingerprint',
+      status: 'Granted',
+    },
+    {
+      time: '10:22 AM',
+      user: { name: 'James Wilson', id: '8899', avatar: 'JW' },
+      method: 'Face ID',
+      status: 'Granted',
+    },
+    {
+      time: '10:18 AM',
+      user: { name: 'Unknown Visitor', id: 'UK' },
+      method: 'QR Code',
+      status: 'Denied',
+    },
+    {
       time: '10:15 AM',
       user: { name: 'Unknown Visitor', id: 'UK' },
       method: 'QR Code',
       status: 'Denied',
+    },
+    {
+      time: '10:12 AM',
+      user: { name: 'Patricia Brown', id: '1122', avatar: 'PB' },
+      method: 'NFC Badge',
+      status: 'Granted',
+    },
+    {
+      time: '10:08 AM',
+      user: { name: 'William Davis', id: '4455', avatar: 'WD' },
+      method: 'Face ID',
+      status: 'Granted',
+    },
+    {
+      time: '10:05 AM',
+      user: { name: 'Jennifer Martinez', id: '6678', avatar: 'JM' },
+      method: 'Fingerprint',
+      status: 'Retry',
+    },
+    {
+      time: '10:02 AM',
+      user: { name: 'Richard Lee', id: '9900', avatar: 'RL' },
+      method: 'NFC Badge',
+      status: 'Granted',
+    },
+    {
+      time: '09:58 AM',
+      user: { name: 'Susan White', id: '2233', avatar: 'SW' },
+      method: 'Face ID',
+      status: 'Granted',
     },
     {
       time: '09:55 AM',
@@ -87,10 +153,34 @@ export const DeviceDetails = (): JSX.Element => {
       status: 'Granted',
     },
     {
+      time: '09:52 AM',
+      user: { name: 'Thomas Harris', id: '5566', avatar: 'TH' },
+      method: 'QR Code',
+      status: 'Granted',
+    },
+    {
+      time: '09:50 AM',
+      user: { name: 'Nancy Clark', id: '7788', avatar: 'NC' },
+      method: 'NFC Badge',
+      status: 'Granted',
+    },
+    {
       time: '09:48 AM',
       user: { name: 'David Kim', id: '3321', avatar: 'DK' },
       method: 'Fingerprint',
       status: 'Retry',
+    },
+    {
+      time: '09:45 AM',
+      user: { name: 'Christopher Lewis', id: '1123', avatar: 'CL' },
+      method: 'Face ID',
+      status: 'Granted',
+    },
+    {
+      time: '09:42 AM',
+      user: { name: 'Karen Walker', id: '4456', avatar: 'KW' },
+      method: 'NFC Badge',
+      status: 'Granted',
     },
   ];
 
@@ -197,20 +287,6 @@ export const DeviceDetails = (): JSX.Element => {
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-3">
-            <Button variant="secondary" className="flex items-center gap-2">
-              <Edit size={16} />
-              Edit
-            </Button>
-            <Button variant="secondary" className="flex items-center gap-2">
-              <RotateCw size={16} />
-              Restart
-            </Button>
-            <Button variant="secondary" className="p-2">
-              <MoreVertical size={16} />
-            </Button>
-          </div>
 
           {/* Summary Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -270,8 +346,8 @@ export const DeviceDetails = (): JSX.Element => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Device Info Card (Left Column) */}
             <div className="lg:col-span-1">
-              <Card>
-                <div className="space-y-6">
+              <Card className="h-full flex flex-col">
+                <div className="space-y-6 flex-1">
                   <div className="flex items-center gap-2">
                     <Info className="w-5 h-5 text-text-primary" />
                     <h3 className="text-lg font-semibold text-text-primary">Device Info</h3>
@@ -350,8 +426,8 @@ export const DeviceDetails = (): JSX.Element => {
 
             {/* Recent Activity (Right Column) */}
             <div className="lg:col-span-2">
-              <Card>
-                <div className="space-y-4">
+              <Card className="h-full flex flex-col">
+                <div className="space-y-4 flex-1">
                   <div className="flex items-center justify-between">
                     <h3 className="text-lg font-semibold text-text-primary">Recent Activity</h3>
                     <div className="flex items-center gap-3">
@@ -390,23 +466,23 @@ export const DeviceDetails = (): JSX.Element => {
                   </div>
 
                   {/* Activity Table */}
-                  <div className="overflow-x-auto">
+                  <div className="overflow-x-auto overflow-y-auto max-h-[500px] border border-border rounded-lg">
                     <table className="w-full">
-                      <thead>
+                      <thead className="sticky top-0 bg-card z-10">
                         <tr className="border-b border-border">
-                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                             Time
                           </th>
-                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                             User
                           </th>
-                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                             Method
                           </th>
-                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                             Status
                           </th>
-                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                             Action
                           </th>
                         </tr>

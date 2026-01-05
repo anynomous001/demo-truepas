@@ -9,6 +9,10 @@ export const ROUTES = {
   TEAM_MANAGEMENT: '/team',
   MEMBER_DETAILS: '/team/:id',
   SETTINGS: '/settings',
+  SUPPORT: '/support',
+  DOCUMENTATION: '/documentation',
+  GETTING_STARTED_ARTICLE: '/documentation/getting-started/first-terminal-setup',
+  FAQ: '/faq',
   ONBOARDING: {
     ROOT: '/onboarding',
     ACCOUNT_DETAILS: '/onboarding/account-details',

@@ -9,19 +9,19 @@ interface InviteSuccessModalProps {
   onInviteAnother: () => void;
   invitationData: {
     email: string;
-    role: 'Admin' | 'Manager' | 'Viewer';
+    role: 'Admin' | 'Manager' | 'Staff';
     locations: string[];
   };
 }
 
-const getRoleLabel = (role: 'Admin' | 'Manager' | 'Viewer'): string => {
+const getRoleLabel = (role: 'Admin' | 'Manager' | 'Staff'): string => {
   switch (role) {
     case 'Admin':
       return 'Administrator';
     case 'Manager':
       return 'Manager';
-    case 'Viewer':
-      return 'Viewer';
+    case 'Staff':
+      return 'Staff';
     default:
       return role;
   }

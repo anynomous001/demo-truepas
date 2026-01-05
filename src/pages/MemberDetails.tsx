@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -9,8 +9,8 @@ import {
   Fingerprint,
   Shield,
   Key,
-  Users,
-  Download,
+  UserPlus,
+  FileText,
   Check,
   X,
 } from 'lucide-react';
@@ -33,18 +33,48 @@ export const MemberDetails = (): JSX.Element => {
   const { id } = useParams<{ id: string }>();
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeactivateModalOpen, setIsDeactivateModalOpen] = useState(false);
-  const [memberData, setMemberData] = useState({
-    id: id || '1',
-    name: 'Sarah Jenkins',
-    email: 'sarah@company.com',
-    role: 'ADMIN',
-    title: 'Head of Operations',
-    avatar: 'SJ',
-    addedDate: 'Oct 24, 2023',
-    lastLogin: 'Today, 9:42 AM',
-    userId: 'usr_83920_abX92',
-    locations: ['Orlando HQ', 'Miami Terminal B', 'New York Office', 'Chicago Branch'],
-  });
+  
+  // Determine member data based on ID
+  const getMemberData = (memberId?: string) => {
+    if (memberId === 'root') {
+      return {
+        id: 'root',
+        name: 'Michael Ross',
+        email: 'michael.ross@truepas.com',
+        role: 'ADMIN',
+        title: 'Root Admin',
+        avatar: 'MR',
+        addedDate: 'Jan 15, 2023',
+        lastLogin: 'Today, 10:15 AM',
+        userId: 'usr_root_001',
+        locations: ['All Locations'],
+        twoFactorEnabled: true,
+        lastIpAddress: '192.168.1.1',
+      };
+    }
+    // Default member data
+    return {
+      id: memberId || '1',
+      name: 'Sarah Jenkins',
+      email: 'sarah@company.com',
+      role: 'ADMIN',
+      title: 'Head of Operations',
+      avatar: 'SJ',
+      addedDate: 'Oct 24, 2023',
+      lastLogin: 'Today, 9:42 AM',
+      userId: 'usr_83920_abX92',
+      locations: ['Orlando HQ', 'Miami Terminal B', 'New York Office', 'Chicago Branch'],
+      twoFactorEnabled: true,
+      lastIpAddress: '192.168.1.42',
+    };
+  };
+
+  const [memberData, setMemberData] = useState(() => getMemberData(id));
+
+  // Update member data when ID changes
+  useEffect(() => {
+    setMemberData(getMemberData(id));
+  }, [id]);
 
   // Mock data - in real app, this would come from API based on id
   const member = memberData;
@@ -86,18 +116,21 @@ export const MemberDetails = (): JSX.Element => {
     {
       id: '1',
       icon: Key,
+      iconColor: 'text-blue-500',
       action: 'Updated API Key configuration',
       time: '2h ago',
     },
     {
       id: '2',
-      icon: Users,
+      icon: UserPlus,
+      iconColor: 'text-green-500',
       action: 'Invited new member **John Doe**',
       time: '5h ago',
     },
     {
       id: '3',
-      icon: Download,
+      icon: FileText,
+      iconColor: 'text-purple-500',
       action: 'Downloaded invoice #INV-2023-001',
       time: '1d ago',
     },
@@ -110,7 +143,7 @@ export const MemberDetails = (): JSX.Element => {
         return 'bg-blue-500/20 text-blue-500 border-blue-500/50';
       case 'Manager':
         return 'bg-blue-500/20 text-blue-500 border-blue-500/50';
-      case 'Viewer':
+      case 'Staff':
         return 'bg-gray-500/20 text-gray-500 border-gray-500/50';
       default:
         return 'bg-gray-500/20 text-gray-500 border-gray-500/50';
@@ -121,7 +154,7 @@ export const MemberDetails = (): JSX.Element => {
     firstName: string;
     lastName: string;
     email: string;
-    role: 'Admin' | 'Manager' | 'Viewer';
+    role: 'Admin' | 'Manager' | 'Staff';
     locations: string[];
   }) => {
     // Update local state (in real app, this would be an API call)
@@ -164,14 +197,14 @@ export const MemberDetails = (): JSX.Element => {
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
-                className="border-red-500/50 text-red-500 hover:bg-red-500/20 flex items-center gap-2"
+                className="border-red-500/50 text-red-500 hover:bg-red-500/20 flex items-center gap-2 rounded-full"
                 onClick={() => setIsDeactivateModalOpen(true)}
               >
                 <XCircle size={16} />
                 Revoke Access
               </Button>
               <Button
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 rounded-full"
                 onClick={() => setIsEditModalOpen(true)}
               >
                 <Edit size={16} />
@@ -180,115 +213,123 @@ export const MemberDetails = (): JSX.Element => {
             </div>
           </div>
 
+          {/* User Profile Card - Full Width */}
+          <Card>
+            <div className="flex items-start gap-6">
+              <div className="relative">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-2xl font-bold">
+                  {member.avatar}
+                </div>
+                <div className="absolute bottom-0 right-0 w-6 h-6 bg-green-500 rounded-full border-4 border-card"></div>
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center gap-3 mb-2">
+                  <h3 className="text-2xl font-bold text-text-primary">{member.name}</h3>
+                  <span
+                    className={cn(
+                      'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border',
+                      getRoleBadgeColor(member.role)
+                    )}
+                  >
+                    {member.role}
+                  </span>
+                </div>
+                <p className="text-text-secondary mb-4">{member.title}</p>
+                <div className="flex flex-wrap gap-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-border text-sm text-text-secondary">
+                    <Mail size={14} />
+                    <span>{member.email}</span>
+                  </div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-border text-sm text-text-secondary">
+                    <Clock size={14} />
+                    <span>Added {member.addedDate}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Card>
+
           {/* Main Content Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Left Column - Profile, Identity, Activity */}
-            <div className="lg:col-span-2 space-y-6">
-              {/* User Profile Card */}
-              <Card>
-                <div className="flex items-start gap-6">
-                  <div className="relative">
-                    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-2xl font-bold">
-                      {member.avatar}
+            {/* Left Column - Identity & Security (with Recent Activity) */}
+            <div className="lg:col-span-2">
+              <Card className="h-full flex flex-col">
+                <div className="space-y-6 flex-1">
+                  {/* Identity & Security Section */}
+                  <div>
+                    <div className="flex items-center gap-2 mb-6">
+                      <Fingerprint className="w-5 h-5 text-text-secondary" />
+                      <h3 className="text-lg font-semibold text-text-primary">Identity & Security</h3>
                     </div>
-                    <div className="absolute bottom-0 right-0 w-6 h-6 bg-green-500 rounded-full border-4 border-card"></div>
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-2xl font-bold text-text-primary">{member.name}</h3>
-                      <span
-                        className={cn(
-                          'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border',
-                          getRoleBadgeColor(member.role)
-                        )}
-                      >
-                        {member.role}
-                      </span>
-                    </div>
-                    <p className="text-text-secondary mb-4">{member.title}</p>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm text-text-secondary">
-                        <Mail size={16} />
-                        <span>{member.email}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm text-text-secondary">
-                        <Clock size={16} />
-                        <span>Added {member.addedDate}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Card>
-
-              {/* Identity & Security Card */}
-              <Card>
-                <div className="space-y-6">
-                  <div className="flex items-center gap-2">
-                    <Fingerprint className="w-5 h-5 text-text-secondary" />
-                    <h3 className="text-lg font-semibold text-text-primary">Identity & Security</h3>
-                  </div>
-                  <div className="space-y-4">
-                    <div>
-                      <p className="text-xs font-semibold text-text-secondary uppercase mb-1">
-                        USER ID
-                      </p>
-                      <div className="px-3 py-2 bg-card border border-border rounded-lg">
-                        <p className="text-sm font-mono text-text-primary">{member.userId}</p>
-                      </div>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-text-secondary uppercase mb-1">
-                        LAST LOGIN
-                      </p>
-                      <p className="text-sm text-text-primary">{member.lastLogin}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-text-secondary uppercase mb-1">ROLE</p>
-                      <div className="flex items-center gap-2">
-                        <Shield className="w-4 h-4 text-purple-500" />
-                        <span className="text-sm text-text-primary">Organization Admin</span>
-                      </div>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-text-secondary uppercase mb-2">
-                        ASSIGNED LOCATIONS
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {member.locations.slice(0, 2).map((location, index) => (
-                          <span
-                            key={index}
-                            className="px-2 py-1 rounded-full bg-card border border-border text-xs text-text-secondary"
-                          >
-                            {location}
-                          </span>
-                        ))}
-                        {member.locations.length > 2 && (
-                          <span className="px-2 py-1 rounded-full bg-card border border-border text-xs text-text-secondary">
-                            +{member.locations.length - 2} more
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Card>
-
-              {/* Recent Activity Card */}
-              <Card>
-                <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-text-primary">Recent Activity</h3>
-                  <div className="space-y-4">
-                    {recentActivities.map((activity) => (
-                      <div key={activity.id} className="flex items-start gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-card border border-border flex items-center justify-center flex-shrink-0">
-                          <activity.icon className="w-4 h-4 text-text-secondary" />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {/* Left Column */}
+                      <div className="space-y-4">
+                        <div>
+                          <p className="text-xs font-semibold text-text-secondary uppercase mb-1">
+                            USER ID
+                          </p>
+                          <p className="text-sm font-mono text-text-primary">{member.userId}</p>
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm text-text-primary">{activity.action}</p>
-                          <p className="text-xs text-text-secondary mt-1">{activity.time}</p>
+                        <div>
+                          <p className="text-xs font-semibold text-text-secondary uppercase mb-1">
+                            LAST LOGIN
+                          </p>
+                          <p className="text-sm text-text-primary">{member.lastLogin}</p>
                         </div>
                       </div>
-                    ))}
+                      {/* Right Column */}
+                      <div className="space-y-4">
+                        <div>
+                          <p className="text-xs font-semibold text-text-secondary uppercase mb-1">
+                            ROLE
+                          </p>
+                          <div className="flex items-center gap-2">
+                            <Shield className="w-4 h-4 text-purple-500" />
+                            <span className="text-sm text-text-primary">Organization Admin</span>
+                          </div>
+                        </div>
+                        <div>
+                          <p className="text-xs font-semibold text-text-secondary uppercase mb-2">
+                            ASSIGNED LOCATIONS
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            {member.locations.map((location, index) => (
+                              <span
+                                key={index}
+                                className="px-2 py-1 rounded-full bg-card border border-border text-xs text-text-secondary"
+                              >
+                                {location}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Recent Activity Section */}
+                  <div className="pt-6 border-t border-border">
+                    <h3 className="text-lg font-semibold text-text-primary mb-4">Recent Activity</h3>
+                    <div className="space-y-3">
+                      {recentActivities.map((activity) => (
+                        <div
+                          key={activity.id}
+                          className="flex items-center justify-between p-3 rounded-lg bg-card border border-border"
+                        >
+                          <div className="flex items-center gap-3 flex-1 min-w-0">
+                            <div className={cn('w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0', {
+                              'bg-blue-500/20': activity.iconColor === 'text-blue-500',
+                              'bg-green-500/20': activity.iconColor === 'text-green-500',
+                              'bg-purple-500/20': activity.iconColor === 'text-purple-500',
+                            })}>
+                              <activity.icon className={cn('w-5 h-5', activity.iconColor)} />
+                            </div>
+                            <p className="text-sm text-text-primary">{activity.action}</p>
+                          </div>
+                          <p className="text-xs text-text-secondary">{activity.time}</p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </Card>
@@ -296,8 +337,8 @@ export const MemberDetails = (): JSX.Element => {
 
             {/* Right Column - Capabilities */}
             <div>
-              <Card>
-                <div className="space-y-4">
+              <Card className="h-full flex flex-col">
+                <div className="space-y-4 flex-1">
                   <div className="flex items-center gap-2">
                     <Shield className="w-5 h-5 text-text-secondary" />
                     <h3 className="text-lg font-semibold text-text-primary">Capabilities</h3>
@@ -326,6 +367,11 @@ export const MemberDetails = (): JSX.Element => {
                       </div>
                     ))}
                   </div>
+                  <div className="pt-4 border-t border-border">
+                    <Button variant="secondary" className="w-full rounded-full">
+                      View Full Policy
+                    </Button>
+                  </div>
                 </div>
               </Card>
             </div>
@@ -341,7 +387,7 @@ export const MemberDetails = (): JSX.Element => {
           id: member.id,
           name: member.name,
           email: member.email,
-          role: member.role,
+          role: member.role === 'ADMIN' ? 'Admin' : (member.role as 'Admin' | 'Manager' | 'Staff'),
           locations: member.locations,
           avatar: member.avatar,
         }}

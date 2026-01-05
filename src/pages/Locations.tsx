@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Plus,
-  Download,
   ChevronDown,
   MapPin,
   MoreVertical,
@@ -229,12 +228,8 @@ export const Locations = (): JSX.Element => {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Button variant="secondary" className="flex items-center gap-2">
-                <Download size={16} />
-                Export Data
-              </Button>
               <div className="relative">
-                <select className="h-10 px-4 pr-8 rounded-lg border border-border bg-card text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                <select className="h-10 px-4 pr-8 rounded-full border border-border bg-card text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary appearance-none">
                   <option>All Regions</option>
                   <option>New York</option>
                   <option>California</option>
@@ -243,7 +238,7 @@ export const Locations = (): JSX.Element => {
                 <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" />
               </div>
               <Button
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 rounded-full"
                 onClick={() => setIsAddLocationModalOpen(true)}
               >
                 <Plus size={16} />

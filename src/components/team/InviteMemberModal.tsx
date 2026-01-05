@@ -17,7 +17,7 @@ import { cn } from '../../lib/utils';
 
 const inviteMemberSchema = z.object({
   email: z.string().email('Invalid email address'),
-  role: z.enum(['Admin', 'Manager', 'Viewer']),
+  role: z.enum(['Admin', 'Manager', 'Staff']),
 });
 
 type InviteMemberFormData = z.infer<typeof inviteMemberSchema>;
@@ -43,8 +43,8 @@ const ROLES = [
     icon: Shield,
   },
   {
-    value: 'Viewer',
-    label: 'Viewer',
+    value: 'Staff',
+    label: 'Staff',
     description: 'Read-only access to dashboard and reports.',
     icon: Shield,
   },
@@ -74,7 +74,7 @@ export const InviteMemberModal = ({
     resolver: zodResolver(inviteMemberSchema),
     defaultValues: {
       email: '',
-      role: 'Viewer',
+      role: 'Staff',
     },
   });
 
@@ -86,7 +86,7 @@ export const InviteMemberModal = ({
     if (open) {
       reset({
         email: '',
-        role: 'Viewer',
+        role: 'Staff',
       });
       setLocations([]);
       setLocationInput('');
@@ -302,10 +302,11 @@ export const InviteMemberModal = ({
             variant="secondary"
             onClick={handleClose}
             disabled={isSending}
+            className="rounded-full"
           >
             Cancel
           </Button>
-          <Button type="submit" disabled={isSending}>
+          <Button type="submit" disabled={isSending} className="rounded-full">
             {isSending ? (
               <>
                 <Loader2 size={16} className="animate-spin mr-2" />

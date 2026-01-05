@@ -39,7 +39,7 @@ export const Login = (): JSX.Element => {
         {/* Header */}
         <div className="flex items-center justify-between mb-12">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-card rounded-lg flex items-center justify-center border border-border">
               <div className="w-6 h-6 bg-primary rounded flex items-center justify-center">
                 <Shield className="w-4 h-4 text-white" />
               </div>

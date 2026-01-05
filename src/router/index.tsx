@@ -9,6 +9,10 @@ import { DeviceDetails } from '../pages/DeviceDetails';
 import { TeamManagement } from '../pages/TeamManagement';
 import { MemberDetails } from '../pages/MemberDetails';
 import { Settings } from '../pages/Settings';
+import { Support } from '../pages/Support';
+import { Documentation } from '../pages/Documentation';
+import { GettingStartedArticle } from '../pages/documentation/GettingStartedArticle';
+import { FAQ } from '../pages/FAQ';
 import { AccountDetails } from '../pages/onboarding/AccountDetails';
 import { Verification } from '../pages/onboarding/Verification';
 import { TaxValidation } from '../pages/onboarding/TaxValidation';
@@ -81,6 +85,22 @@ export const router = createBrowserRouter([
   {
     path: ROUTES.SETTINGS,
     element: <Settings />,
+  },
+  {
+    path: ROUTES.SUPPORT,
+    element: <Support />,
+  },
+  {
+    path: ROUTES.DOCUMENTATION,
+    element: <Documentation />,
+  },
+  {
+    path: ROUTES.GETTING_STARTED_ARTICLE,
+    element: <GettingStartedArticle />,
+  },
+  {
+    path: ROUTES.FAQ,
+    element: <FAQ />,
   },
   {
     path: ROUTES.ONBOARDING.ROOT,

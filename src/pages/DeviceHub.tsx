@@ -170,7 +170,7 @@ export const DeviceHub = (): JSX.Element => {
           {/* Page Header */}
           <div className="flex items-center justify-between">
             <h1 className="text-3xl font-bold text-text-primary">Kiosk Device Hub</h1>
-            <Button className="flex items-center gap-2" onClick={() => setIsAddDeviceModalOpen(true)}>
+            <Button className="flex items-center gap-2 rounded-full" onClick={() => setIsAddDeviceModalOpen(true)}>
               <Plus size={16} />
               Add Device
             </Button>
@@ -248,7 +248,7 @@ export const DeviceHub = (): JSX.Element => {
             <div className="flex items-center gap-3">
               {/* Location Filter */}
               <div className="relative">
-                <select className="h-10 px-4 pr-8 rounded-lg border border-border bg-card text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                <select className="h-10 px-4 pr-8 rounded-lg border border-border bg-card text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary appearance-none">
                   <option>Location: All</option>
                   <option>NYC</option>
                   <option>SFO</option>
@@ -260,7 +260,7 @@ export const DeviceHub = (): JSX.Element => {
 
               {/* Status Filter */}
               <div className="relative">
-                <select className="h-10 px-4 pr-8 rounded-lg border border-border bg-card text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                <select className="h-10 px-4 pr-8 rounded-lg border border-border bg-card text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary appearance-none">
                   <option>Status: All</option>
                   <option>Online</option>
                   <option>Offline</option>

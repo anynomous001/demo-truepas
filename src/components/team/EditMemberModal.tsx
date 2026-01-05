@@ -20,7 +20,7 @@ const editMemberSchema = z.object({
   firstName: z.string().min(1, 'First name is required'),
   lastName: z.string().min(1, 'Last name is required'),
   email: z.string().email('Invalid email address'),
-  role: z.enum(['Admin', 'Manager', 'Viewer']),
+  role: z.enum(['Admin', 'Manager', 'Staff']),
 });
 
 type EditMemberFormData = z.infer<typeof editMemberSchema>;
@@ -53,8 +53,8 @@ const ROLES = [
     icon: Shield,
   },
   {
-    value: 'Viewer',
-    label: 'Viewer',
+    value: 'Staff',
+    label: 'Staff',
     description: 'Read-only access to dashboard and reports.',
     icon: Shield,
   },
@@ -88,7 +88,7 @@ export const EditMemberModal = ({
       firstName: member.name.split(' ')[0] || '',
       lastName: member.name.split(' ').slice(1).join(' ') || '',
       email: member.email,
-      role: (member.role as 'Admin' | 'Manager' | 'Viewer') || 'Viewer',
+      role: (member.role as 'Admin' | 'Manager' | 'Staff') || 'Staff',
     },
   });
 
@@ -103,7 +103,7 @@ export const EditMemberModal = ({
         firstName: member.name.split(' ')[0] || '',
         lastName: member.name.split(' ').slice(1).join(' ') || '',
         email: member.email,
-        role: (member.role as 'Admin' | 'Manager' | 'Viewer') || 'Viewer',
+        role: (member.role as 'Admin' | 'Manager' | 'Staff') || 'Staff',
       });
     }
   }, [open, member, reset]);
@@ -398,10 +398,11 @@ export const EditMemberModal = ({
             variant="secondary"
             onClick={handleClose}
             disabled={isSaving}
+            className="rounded-full"
           >
             Cancel
           </Button>
-          <Button type="submit" disabled={isSaving}>
+          <Button type="submit" disabled={isSaving} className="rounded-full">
             {isSaving ? (
               <>
                 <Loader2 size={16} className="animate-spin mr-2" />

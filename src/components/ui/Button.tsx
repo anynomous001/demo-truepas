@@ -17,7 +17,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           'disabled:opacity-50 disabled:pointer-events-none',
           {
             'bg-primary text-white hover:bg-blue-600': variant === 'primary',
-            'bg-card text-text-primary border border-border hover:bg-gray-800': variant === 'secondary',
+            'bg-card text-text-primary border border-border hover:bg-card-hover': variant === 'secondary',
             'border border-border text-text-primary hover:bg-card': variant === 'outline',
             'h-9 px-4 text-sm': size === 'sm',
             'h-11 px-6 text-base': size === 'md',

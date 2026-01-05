@@ -37,7 +37,7 @@ export const OnboardingLayout = ({ children, currentStep }: OnboardingLayoutProp
       <aside className="w-80 h-screen border-r border-border bg-gradient-to-b from-blue-900/30 via-blue-800/20 to-blue-900/40 p-8 flex flex-col flex-shrink-0 overflow-hidden">
         {/* Logo */}
         <div className="mb-6 flex items-center gap-3 flex-shrink-0">
-          <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+          <div className="w-8 h-8 bg-card rounded-lg flex items-center justify-center border border-border">
             <div className="w-6 h-6 bg-primary rounded flex items-center justify-center">
               <Shield className="w-4 h-4 text-white" />
             </div>

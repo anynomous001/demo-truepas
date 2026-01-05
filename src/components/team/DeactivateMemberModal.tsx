@@ -64,10 +64,10 @@ export const DeactivateMemberModal = ({
             className="w-full flex items-center justify-between p-4 bg-card hover:bg-background transition-colors"
           >
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center">
-                <AlertTriangle className="w-5 h-5 text-yellow-500" />
+              <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center">
+                <AlertTriangle className="w-5 h-5 text-red-500" />
               </div>
-              <span className="text-sm font-semibold text-text-primary">
+              <span className="text-sm font-semibold text-red-500">
                 Impact of deactivation
               </span>
             </div>
@@ -128,6 +128,7 @@ export const DeactivateMemberModal = ({
             variant="secondary"
             onClick={handleClose}
             disabled={isDeactivating}
+            className="rounded-full"
           >
             Cancel
           </Button>
@@ -135,9 +136,9 @@ export const DeactivateMemberModal = ({
             type="button"
             onClick={handleDeactivate}
             disabled={!isConfirmValid || isDeactivating}
-            className="bg-orange-500 hover:bg-orange-600 text-white border-orange-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-red-500 hover:bg-red-600 text-white border-red-500 disabled:opacity-50 disabled:cursor-not-allowed rounded-full"
           >
-            {isDeactivating ? 'Deactivating...' : 'Deactivate'}
+            {isDeactivating ? 'Deactivating...' : 'Deactivate Member'}
           </Button>
         </div>
       </div>

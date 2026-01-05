@@ -33,14 +33,16 @@ export const Dashboard = (): JSX.Element => {
 
   const locations = [
     {
+      id: 'orlando-theme-park-a',
       name: 'Orlando Theme Park A',
       checkIns: 4281,
-      successRate: 99.2,
+      successRate: 88.2,
       terminals: { active: 45, total: 45 },
       status: 'online',
       icon: '🎢',
     },
     {
+      id: 'miami-port-terminal-b',
       name: 'Miami Port Terminal B',
       checkIns: 3842,
       successRate: 98.5,
@@ -49,6 +51,7 @@ export const Dashboard = (): JSX.Element => {
       icon: '🚢',
     },
     {
+      id: 'vegas-resort-casino',
       name: 'Vegas Resort & Casino',
       checkIns: 2109,
       successRate: 94.1,
@@ -57,6 +60,7 @@ export const Dashboard = (): JSX.Element => {
       icon: '🎰',
     },
     {
+      id: 'lax-terminal-4-gate',
       name: 'LAX Terminal 4 Gate',
       checkIns: 1940,
       successRate: 97.8,
@@ -65,12 +69,76 @@ export const Dashboard = (): JSX.Element => {
       icon: '✈️',
     },
     {
+      id: 'austin-convention-ctr',
       name: 'Austin Convention Ctr',
       checkIns: 982,
       successRate: 88.5,
       terminals: { active: 10, total: 12 },
       status: 'issues',
       icon: '🏛️',
+    },
+    {
+      id: 'chicago-downtown-plaza',
+      name: 'Chicago Downtown Plaza',
+      checkIns: 3256,
+      successRate: 96.8,
+      terminals: { active: 22, total: 22 },
+      status: 'online',
+      icon: '🏙️',
+    },
+    {
+      id: 'seattle-tech-hub',
+      name: 'Seattle Tech Hub',
+      checkIns: 2874,
+      successRate: 97.2,
+      terminals: { active: 18, total: 18 },
+      status: 'online',
+      icon: '🌆',
+    },
+    {
+      id: 'boston-harbor-terminal',
+      name: 'Boston Harbor Terminal',
+      checkIns: 2156,
+      successRate: 95.5,
+      terminals: { active: 14, total: 14 },
+      status: 'online',
+      icon: '⚓',
+    },
+    {
+      id: 'denver-airport-gate-12',
+      name: 'Denver Airport Gate 12',
+      checkIns: 1892,
+      successRate: 98.1,
+      terminals: { active: 12, total: 12 },
+      status: 'online',
+      icon: '🛫',
+    },
+    {
+      id: 'phoenix-convention-center',
+      name: 'Phoenix Convention Center',
+      checkIns: 1654,
+      successRate: 92.3,
+      terminals: { active: 20, total: 22 },
+      status: 'maintenance',
+      icon: '🏜️',
+    },
+    {
+      id: 'portland-office-complex',
+      name: 'Portland Office Complex',
+      checkIns: 1423,
+      successRate: 96.7,
+      terminals: { active: 16, total: 16 },
+      status: 'online',
+      icon: '🌲',
+    },
+    {
+      id: 'san-diego-beachfront',
+      name: 'San Diego Beachfront',
+      checkIns: 1234,
+      successRate: 94.8,
+      terminals: { active: 8, total: 10 },
+      status: 'maintenance',
+      icon: '🏖️',
     },
   ];
 
@@ -103,6 +171,62 @@ export const Dashboard = (): JSX.Element => {
       location: 'System',
       time: '4 hours ago',
     },
+    {
+      type: 'warning',
+      icon: AlertTriangle,
+      title: 'High Traffic Detected',
+      location: 'Orlando Theme Park A',
+      time: '5 hours ago',
+    },
+    {
+      type: 'error',
+      icon: AlertTriangle,
+      title: 'Device Offline',
+      location: 'Miami Port Terminal B - Device #12',
+      time: '6 hours ago',
+    },
+    {
+      type: 'info',
+      icon: Info,
+      title: 'Backup Completed Successfully',
+      location: 'System',
+      time: '7 hours ago',
+    },
+    {
+      type: 'warning',
+      icon: Battery,
+      title: 'Low Battery Warning (20%)',
+      location: 'LAX Terminal 4 - Device #8',
+      time: '8 hours ago',
+    },
+    {
+      type: 'error',
+      icon: AlertTriangle,
+      title: 'Network Timeout',
+      location: 'Chicago Downtown Plaza',
+      time: '9 hours ago',
+    },
+    {
+      type: 'warning',
+      icon: AlertTriangle,
+      title: 'Maintenance Window Scheduled',
+      location: 'Phoenix Convention Center',
+      time: '10 hours ago',
+    },
+    {
+      type: 'info',
+      icon: Info,
+      title: 'System Update Available',
+      location: 'System',
+      time: '12 hours ago',
+    },
+    {
+      type: 'warning',
+      icon: Battery,
+      title: 'Low Battery Warning (18%)',
+      location: 'Seattle Tech Hub - Device #5',
+      time: '14 hours ago',
+    },
   ];
 
   const getStatusColor = (status: string) => {
@@ -121,47 +245,50 @@ export const Dashboard = (): JSX.Element => {
   const getAlertColor = (type: string) => {
     switch (type) {
       case 'error':
-        return 'bg-red-500/20 border-red-500/50';
+        return 'bg-red-500/10 border-red-500/50';
       case 'warning':
-        return 'bg-yellow-500/20 border-yellow-500/50';
+        return 'bg-yellow-500/10 border-yellow-500/50';
       case 'info':
-        return 'bg-blue-500/20 border-blue-500/50';
+        return 'bg-blue-500/10 border-blue-500/50';
       default:
-        return 'bg-gray-500/20 border-gray-500/50';
+        return 'bg-gray-500/10 border-gray-500/50';
     }
   };
 
   return (
     <DashboardLayout>
       <div className="p-6">
-          <div className="max-w-7xl mx-auto space-y-6">
+          <div className="max-w-7xl mx-auto w-full space-y-6">
             {/* Dashboard Overview Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-2xl font-bold text-text-primary">Dashboard Overview</h2>
-                <p className="text-text-secondary mt-1">Real-time operational status for Oct 24, 2023.</p>
+                <h2 className="text-xl sm:text-2xl font-bold text-text-primary">Dashboard Overview</h2>
+                <p className="text-sm sm:text-base text-text-secondary mt-1">Real-time operational status for Oct 24, 2023.</p>
               </div>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-2 sm:gap-3 w-full sm:w-auto">
                 <Button
                   variant="secondary"
                   size="sm"
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-2 rounded-full"
                   onClick={handleInviteMember}
                 >
                   <UserPlus size={16} />
-                  Invite Member
+                  <span className="hidden sm:inline">Invite Member</span>
+                  <span className="sm:hidden">Invite</span>
                 </Button>
-                <Button variant="secondary" size="sm" className="flex items-center gap-2">
+                <Button variant="secondary" size="sm" className="flex items-center gap-2 rounded-full">
                   <Plus size={16} />
-                  Add Terminal
+                  <span className="hidden sm:inline">Add Terminal</span>
+                  <span className="sm:hidden">Terminal</span>
                 </Button>
                 <Button
                   size="sm"
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-2 rounded-full"
                   onClick={handleAddLocation}
                 >
                   <MapPinIcon size={16} />
-                  Add Location
+                  <span className="hidden sm:inline">Add Location</span>
+                  <span className="sm:hidden">Location</span>
                 </Button>
               </div>
             </div>
@@ -240,8 +367,8 @@ export const Dashboard = (): JSX.Element => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Location Table */}
               <div className="lg:col-span-2">
-                <Card>
-                  <div className="flex items-center justify-between mb-6">
+                <Card className="flex flex-col" style={{ maxHeight: '600px' }}>
+                  <div className="flex items-center justify-between mb-6 flex-shrink-0">
                     <h3 className="text-lg font-semibold text-text-primary">Location Performance</h3>
                     <Link
                       to={ROUTES.LOCATIONS}
@@ -252,23 +379,23 @@ export const Dashboard = (): JSX.Element => {
                     </Link>
                   </div>
 
-                  <div className="overflow-x-auto">
+                  <div className="overflow-y-auto overflow-x-auto flex-1 min-h-0">
                     <table className="w-full">
-                      <thead>
+                      <thead className="sticky top-0 bg-card z-10">
                         <tr className="border-b border-border">
-                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                          <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                             Location Name
                           </th>
-                          <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                          <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                             Check-ins
                           </th>
-                          <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                          <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                             Success %
                           </th>
-                          <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                          <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                             Terminals
                           </th>
-                          <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                          <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                             Status
                           </th>
                         </tr>
@@ -277,7 +404,8 @@ export const Dashboard = (): JSX.Element => {
                         {locations.map((location, index) => (
                           <tr
                             key={index}
-                            className="border-b border-border hover:bg-card/50 transition-colors"
+                            onClick={() => navigate(ROUTES.LOCATION_DETAILS.replace(':id', location.id))}
+                            className="border-b border-border hover:bg-card/50 transition-colors cursor-pointer"
                           >
                             <td className="py-4 px-4">
                               <div className="flex items-center gap-3">
@@ -326,15 +454,15 @@ export const Dashboard = (): JSX.Element => {
 
               {/* System Alerts Sidebar */}
               <div>
-                <Card>
-                  <div className="flex items-center justify-between mb-6">
+                <Card className="flex flex-col" style={{ maxHeight: '600px' }}>
+                  <div className="flex items-center justify-between mb-6 flex-shrink-0">
                     <h3 className="text-lg font-semibold text-text-primary">System Alerts</h3>
                     <button className="p-1 text-text-secondary hover:text-text-primary">
                       <Filter size={18} />
                     </button>
                   </div>
 
-                  <div className="space-y-3">
+                  <div className="space-y-3 overflow-y-auto flex-1 min-h-0 pr-1">
                     {alerts.map((alert, index) => (
                       <div
                         key={index}
@@ -363,11 +491,6 @@ export const Dashboard = (): JSX.Element => {
                       </div>
                     ))}
                   </div>
-
-                  <button className="mt-6 w-full text-sm text-primary hover:underline flex items-center justify-center gap-1">
-                    View Alert History
-                    <ArrowRight size={14} />
-                  </button>
                 </Card>
               </div>
             </div>

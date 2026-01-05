@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   Settings,
@@ -33,6 +33,7 @@ interface Terminal {
 }
 
 export const LocationDetails = (): JSX.Element => {
+  const navigate = useNavigate();
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   // Mock data - in real app, this would come from API based on id
@@ -88,6 +89,70 @@ export const LocationDetails = (): JSX.Element => {
       status: 'warning',
       lastActivity: '15m ago',
       checkIns: 567,
+    },
+    {
+      id: 'T-800-Gamma',
+      name: 'T-800-Gamma',
+      description: 'Conference Room A',
+      status: 'online',
+      lastActivity: '10m ago',
+      checkIns: 234,
+    },
+    {
+      id: 'Kiosk-Entrance-03',
+      name: 'Kiosk-Entrance-03',
+      description: 'Main Entrance',
+      status: 'online',
+      lastActivity: '1m ago',
+      checkIns: 456,
+    },
+    {
+      id: 'V-Scanner-02',
+      name: 'V-Scanner-02',
+      description: 'Parking Garage',
+      status: 'online',
+      lastActivity: '8m ago',
+      checkIns: 189,
+    },
+    {
+      id: 'T-800-Delta',
+      name: 'T-800-Delta',
+      description: 'Reception Area',
+      status: 'warning',
+      lastActivity: '20m ago',
+      checkIns: 312,
+    },
+    {
+      id: 'Kiosk-Lobby-04',
+      name: 'Kiosk-Lobby-04',
+      description: 'Second Floor Lobby',
+      status: 'online',
+      lastActivity: '3m ago',
+      checkIns: 278,
+    },
+    {
+      id: 'V-Scanner-03',
+      name: 'V-Scanner-03',
+      description: 'Back Entrance',
+      status: 'offline',
+      lastActivity: '2h ago',
+      checkIns: 45,
+    },
+    {
+      id: 'T-800-Epsilon',
+      name: 'T-800-Epsilon',
+      description: 'Cafeteria',
+      status: 'online',
+      lastActivity: '5m ago',
+      checkIns: 523,
+    },
+    {
+      id: 'Kiosk-Office-05',
+      name: 'Kiosk-Office-05',
+      description: 'Third Floor Office',
+      status: 'online',
+      lastActivity: '12m ago',
+      checkIns: 167,
     },
   ];
 
@@ -160,21 +225,21 @@ export const LocationDetails = (): JSX.Element => {
             <div className="flex items-center gap-3">
               <Button
                 variant="secondary"
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 rounded-full"
                 onClick={() => setIsEditModalOpen(true)}
               >
                 <Settings size={16} />
                 Settings
               </Button>
-              <Button className="flex items-center gap-2">
+              <Button className="flex items-center gap-2 rounded-full">
                 <Plus size={16} />
-                Add Terminal
+                Add Device
               </Button>
             </div>
           </div>
 
           {/* Location Overview Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <Card>
               <div className="space-y-2">
                 <p className="text-xs font-semibold text-text-secondary uppercase tracking-wide">
@@ -204,23 +269,15 @@ export const LocationDetails = (): JSX.Element => {
             <Card>
               <div className="space-y-2">
                 <p className="text-xs font-semibold text-text-secondary uppercase tracking-wide">
-                  TIMEZONE
-                </p>
-                <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-text-secondary" />
-                  <p className="text-sm text-text-primary">{location.timezone}</p>
-                </div>
-              </div>
-            </Card>
-
-            <Card>
-              <div className="space-y-2">
-                <p className="text-xs font-semibold text-text-secondary uppercase tracking-wide">
                   OPERATING HOURS
                 </p>
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4 text-text-secondary" />
-                  <p className="text-sm text-text-primary">{location.operatingHours}</p>
+                  <p className="text-sm text-text-primary">
+                    {location.operatingHours} 
+                    <br></br>
+                    ({location.timezone})
+                  </p>
                 </div>
               </div>
             </Card>
@@ -273,11 +330,11 @@ export const LocationDetails = (): JSX.Element => {
               </div>
             </Card>
 
-            {/* Active Terminals */}
+            {/* Active Devices */}
             <Card>
               <div className="flex items-start justify-between">
                 <div className="flex-1">
-                  <p className="text-sm text-text-secondary mb-1">Active Terminals</p>
+                  <p className="text-sm text-text-secondary mb-1">Active Devices</p>
                   <p className="text-3xl font-bold text-text-primary">
                     {location.activeTerminals} /{location.totalTerminals}
                   </p>
@@ -290,15 +347,15 @@ export const LocationDetails = (): JSX.Element => {
             </Card>
           </div>
 
-          {/* Connected Terminals Section */}
+          {/* Devices Section */}
           <Card>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-text-primary">Connected Terminals</h3>
+            <div className="space-y-4 flex flex-col h-[600px]">
+              <div className="flex items-center justify-between flex-shrink-0">
+                <h3 className="text-lg font-semibold text-text-primary">Devices</h3>
               </div>
 
               {/* Search Bar */}
-              <div className="max-w-md">
+              <div className="max-w-md flex-shrink-0">
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary" />
                   <Input
@@ -308,24 +365,24 @@ export const LocationDetails = (): JSX.Element => {
                 </div>
               </div>
 
-              {/* Terminals Table */}
-              <div className="overflow-x-auto">
+              {/* Devices Table */}
+              <div className="overflow-y-auto overflow-x-auto flex-1 min-h-0">
                 <table className="w-full">
-                  <thead>
+                  <thead className="sticky top-0 bg-card z-10">
                     <tr className="border-b border-border">
-                      <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
-                        Terminal
+                      <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
+                        Device
                       </th>
-                      <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                      <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                         Status
                       </th>
-                      <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                      <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                         Last Activity
                       </th>
-                      <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                      <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                         Check-ins
                       </th>
-                      <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase">
+                      <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase bg-card">
                         Options
                       </th>
                     </tr>
@@ -334,7 +391,8 @@ export const LocationDetails = (): JSX.Element => {
                     {terminals.map((terminal) => (
                       <tr
                         key={terminal.id}
-                        className="border-b border-border hover:bg-card/50 transition-colors"
+                        onClick={() => navigate(`${ROUTES.DEVICE_DETAILS.replace(':id', terminal.id)}`)}
+                        className="border-b border-border hover:bg-card/50 transition-colors cursor-pointer"
                       >
                         <td className="py-4 px-4">
                           <div className="flex items-center gap-3">
@@ -359,7 +417,13 @@ export const LocationDetails = (): JSX.Element => {
                           </span>
                         </td>
                         <td className="py-4 px-4 text-right">
-                          <button className="p-1 text-text-secondary hover:text-text-primary transition-colors">
+                          <button 
+                            className="p-1 text-text-secondary hover:text-text-primary transition-colors"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                            }}
+                          >
                             <MoreVertical size={18} />
                           </button>
                         </td>
