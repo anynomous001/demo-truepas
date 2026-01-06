@@ -46,42 +46,59 @@ export const OnboardingLayout = ({ children, currentStep }: OnboardingLayoutProp
         </div>
 
         {/* Steps */}
-        <div className="flex flex-col space-y-10 mb-2 overflow-hidden">
+        <div className="flex flex-col mb-2 overflow-hidden">
           {steps.map((step, index) => {
             const { completed, current } = getStepStatus(index);
             const isStep01 = step.number === '01';
+            const isLastStep = index === steps.length - 1;
+            // Line below should be blue if this step is completed or current
+            const shouldShowBlueLine = current || completed;
+            
             return (
-              <div key={step.number} className="flex items-start gap-4">
-                <div
-                  className={cn(
-                    'flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm border-2 transition-colors',
-                    {
-                      'bg-primary border-primary text-white': current,
-                      'bg-success border-success text-white': completed,
-                      'border-gray-200 dark:border-gray-800 text-text-secondary': !current && !completed,
-                    }
-                  )}
-                >
-                  {completed ? (
-                    <Check size={18} />
-                  ) : current && isStep01 ? (
-                    <Pencil size={18} />
-                  ) : (
-                    step.number
-                  )}
-                </div>
-                <div className="flex-1 pt-2">
-                  <p
-                    className={cn('text-sm font-medium', {
-                      'text-text-primary': current || completed,
-                      'text-text-secondary': !current && !completed,
-                    })}
-                  >
-                    {step.title}
-                  </p>
-                  {current && isStep01 && (
-                    <p className="text-xs text-text-secondary mt-1">Basic Information</p>
-                  )}
+              <div key={step.number} className="relative">
+                <div className="flex items-start gap-4">
+                  <div className="relative flex flex-col items-center">
+                    <div
+                      className={cn(
+                        'flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm border-2 transition-colors relative z-10',
+                        {
+                          'bg-primary border-primary text-white': current,
+                          'bg-success border-success text-white': completed,
+                          'border-gray-200 dark:border-gray-800 text-text-secondary': !current && !completed,
+                        }
+                      )}
+                    >
+                      {completed ? (
+                        <Check size={18} />
+                      ) : current && isStep01 ? (
+                        <Pencil size={18} />
+                      ) : (
+                        step.number
+                      )}
+                    </div>
+                    {/* Connecting line - blue if this step is completed or current */}
+                    {!isLastStep && (
+                      <div
+                        className={cn(
+                          'w-0.5 h-10 mt-2',
+                          shouldShowBlueLine ? 'bg-primary' : 'bg-gray-200 dark:bg-gray-800'
+                        )}
+                      />
+                    )}
+                  </div>
+                  <div className="flex-1 pt-2">
+                    <p
+                      className={cn('text-sm font-medium', {
+                        'text-text-primary': current || completed,
+                        'text-text-secondary': !current && !completed,
+                      })}
+                    >
+                      {step.title}
+                    </p>
+                    {current && isStep01 && (
+                      <p className="text-xs text-text-secondary mt-1">Basic Information</p>
+                    )}
+                  </div>
                 </div>
               </div>
             );
@@ -132,7 +149,7 @@ export const OnboardingLayout = ({ children, currentStep }: OnboardingLayoutProp
 
       {/* Main Content - Scrollable */}
       <main className="flex-1 overflow-y-auto">
-        <div className="p-8">
+        <div className="p-20">
           <div className="max-w-2xl mx-auto">{children}</div>
         </div>
       </main>

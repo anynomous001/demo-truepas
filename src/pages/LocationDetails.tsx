@@ -15,6 +15,7 @@ import {
   Wifi,
   WifiOff,
   AlertTriangle,
+  Fingerprint,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -286,8 +287,12 @@ export const LocationDetails = (): JSX.Element => {
           {/* Key Performance Indicators */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Total Scans */}
-            <Card>
-              <div className="flex items-start justify-between">
+            <Card className="relative overflow-hidden">
+              {/* Background Icon */}
+              <div className="absolute -top-4 -right-4 opacity-10 dark:opacity-5">
+                <Fingerprint className="w-40 h-40 text-gray" />
+              </div>
+              <div className="relative z-10 flex items-start justify-between">
                 <div className="flex-1">
                   <p className="text-sm text-text-secondary mb-1">Total Scans (Today)</p>
                   <p className="text-3xl font-bold text-text-primary">
@@ -298,41 +303,43 @@ export const LocationDetails = (): JSX.Element => {
                     <span>↑ {location.scansTrend}% vs yesterday</span>
                   </div>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                  <div className="grid grid-cols-2 gap-1">
-                    <div className="w-2 h-2 bg-blue-500 rounded"></div>
-                    <div className="w-2 h-2 bg-blue-500 rounded"></div>
-                    <div className="w-2 h-2 bg-blue-500 rounded"></div>
-                    <div className="w-2 h-2 bg-blue-500 rounded"></div>
-                  </div>
+                <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0 relative z-10">
+                  <Fingerprint className="w-6 h-6 text-white" />
                 </div>
               </div>
             </Card>
 
             {/* Success Rate */}
-            <Card>
-              <div className="flex items-start justify-between">
+            <Card className="relative overflow-hidden">
+              {/* Background Icon */}
+              <div className="absolute -top-4 -right-4 opacity-10 dark:opacity-5">
+                <CheckCircle2 className="w-40 h-40 text-gray" />
+              </div>
+              <div className="relative z-10 flex items-start justify-between">
                 <div className="flex-1">
                   <p className="text-sm text-text-secondary mb-1">Success Rate</p>
                   <p className="text-3xl font-bold text-text-primary">{location.successRate}%</p>
-                  <div className="mt-3">
-                    <div className="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-green-500 rounded-full transition-all"
-                        style={{ width: `${location.successRate}%` }}
-                      ></div>
-                    </div>
+                  {/* Progress Bar */}
+                  <div className="mt-3 w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2">
+                    <div
+                      className="bg-green-500 h-2 rounded-full transition-all duration-300"
+                      style={{ width: `${location.successRate}%` }}
+                    />
                   </div>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
-                  <CheckCircle2 className="w-6 h-6 text-green-500" />
+                <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0 relative z-10">
+                  <CheckCircle2 className="w-6 h-6 text-white" />
                 </div>
               </div>
             </Card>
 
             {/* Active Devices */}
-            <Card>
-              <div className="flex items-start justify-between">
+            <Card className="relative overflow-hidden">
+              {/* Background Icon */}
+              <div className="absolute -top-4 -right-4 opacity-10 dark:opacity-5">
+                <Smartphone className="w-40 h-40 text-gray " />
+              </div>
+              <div className="relative z-10 flex items-start justify-between">
                 <div className="flex-1">
                   <p className="text-sm text-text-secondary mb-1">Active Devices</p>
                   <p className="text-3xl font-bold text-text-primary">
@@ -340,8 +347,8 @@ export const LocationDetails = (): JSX.Element => {
                   </p>
                   <p className="text-sm text-green-500 mt-2">All systems operational</p>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                  <Smartphone className="w-6 h-6 text-purple-500" />
+                <div className="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center flex-shrink-0 relative z-10">
+                  <Smartphone className="w-6 h-6 text-white" />
                 </div>
               </div>
             </Card>

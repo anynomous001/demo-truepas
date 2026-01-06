@@ -247,14 +247,6 @@ export const Verification = (): JSX.Element => {
                 <p className="text-text-secondary mb-6">
                   Your email address {accountDetails.workEmail} has been successfully confirmed.
                 </p>
-                <Button
-                  variant="secondary"
-                  className="bg-green-500 hover:bg-green-600 text-white border-0 rounded-full"
-                  disabled
-                >
-                  <Check size={16} className="mr-2" />
-                  Verification Complete
-                </Button>
               </div>
             </Card>
           ) : (
@@ -321,14 +313,6 @@ export const Verification = (): JSX.Element => {
                 <p className="text-text-secondary mb-6">
                   Your phone number {maskPhone(accountDetails.phoneCountry, accountDetails.phoneNumber)} has been successfully confirmed.
                 </p>
-                <Button
-                  variant="secondary"
-                  className="bg-green-500 hover:bg-green-600 text-white border-0 rounded-full"
-                  disabled
-                >
-                  <Check size={16} className="mr-2" />
-                  Verification Complete
-                </Button>
               </div>
             </Card>
           ) : (

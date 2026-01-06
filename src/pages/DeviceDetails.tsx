@@ -291,8 +291,16 @@ export const DeviceDetails = (): JSX.Element => {
           {/* Summary Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Today's Check-ins */}
-            <Card>
-              <div className="flex items-start justify-between">
+            <Card className="relative overflow-hidden">
+              {/* Background Icon */}
+              <div className="absolute -top-4 -right-4 opacity-10 dark:opacity-5">
+                <div className="w-40 h-40 flex items-center justify-center">
+                  <div className="flex items-center gap-1">
+                    <User className="w-40 h-40 text-gray" />
+                  </div>
+                </div>
+              </div>
+              <div className="relative z-10 flex items-start justify-between">
                 <div className="flex-1">
                   <p className="text-sm text-text-secondary mb-1">Today's Check-ins</p>
                   <p className="text-3xl font-bold text-text-primary">
@@ -303,40 +311,55 @@ export const DeviceDetails = (): JSX.Element => {
                     <span>+{device.checkInsTrend}% vs yesterday</span>
                   </div>
                 </div>
-                <div className="w-14 h-14 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                  <div className="w-10 h-10 bg-blue-500/30 rounded flex items-center justify-center">
-                    <div className="flex items-center gap-1">
-                      <User className="w-4 h-4 text-blue-500" />
-                      <CheckCircle2 className="w-4 h-4 text-blue-500" />
-                    </div>
+                <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0 relative z-10">
+                  <div className="flex items-center gap-0.5">
+                    <User className="w-5 h-5 text-white" />
                   </div>
                 </div>
               </div>
             </Card>
 
             {/* Success Rate */}
-            <Card>
-              <div className="flex items-start justify-between">
+            <Card className="relative overflow-hidden">
+              {/* Background Icon */}
+              <div className="absolute -top-4 -right-4 opacity-10 dark:opacity-5">
+                <CheckCircle2 className="w-40 h-40 text-gray" />
+              </div>
+              <div className="relative z-10 flex items-start justify-between">
                 <div className="flex-1">
                   <p className="text-sm text-text-secondary mb-1">Success Rate</p>
                   <p className="text-3xl font-bold text-text-primary">{device.successRate}%</p>
+                  {/* Progress Bar */}
+                  <div className="mt-3 w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2">
+                    <div
+                      className="bg-green-500 h-2 rounded-full transition-all duration-300"
+                      style={{ width: `${device.successRate}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="w-14 h-14 rounded-lg bg-green-500/20 flex items-center justify-center">
-                  <CheckCircle2 className="w-7 h-7 text-green-500" />
+                <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0 relative z-10">
+                  <CheckCircle2 className="w-6 h-6 text-white" />
                 </div>
               </div>
             </Card>
 
             {/* Last Heartbeat */}
-            <Card>
-              <div className="flex items-start justify-between">
+            <Card className="relative overflow-hidden">
+              {/* Background Icon */}
+              <div className="absolute -top-4 -right-4 opacity-10 dark:opacity-5">
+                <Heart className="w-40 h-40 text-gray" />
+              </div>
+              <div className="relative z-10 flex items-start justify-between">
                 <div className="flex-1">
                   <p className="text-sm text-text-secondary mb-1">Last Heartbeat</p>
-                  <p className="text-2xl font-bold text-text-primary">{device.lastHeartbeat}</p>
-                  <p className="text-sm text-text-secondary mt-1">Latency: {device.latency}</p>
+                  <p className="text-3xl font-bold text-text-primary">{device.lastHeartbeat}</p>
+                  <div className="flex items-center gap-1 mt-2 text-text-secondary text-sm">
+                    <Clock className="w-4 h-4" />
+                    <span>Latency: {device.latency}</span>
+                  </div>
                 </div>
-                <div className="w-14 h-14 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                  <Heart className="w-7 h-7 text-purple-500" />
+                <div className="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center flex-shrink-0 relative z-10">
+                  <Heart className="w-6 h-6 text-white" />
                 </div>
               </div>
             </Card>
