@@ -70,7 +70,7 @@ export const Locations = (): JSX.Element => {
       manager: { name: 'Mike Ross', avatar: 'MR' },
       terminals: 2,
       checkIns: 89,
-      successRate: 99.1,
+      successRate: 94.1,
     },
     {
       id: 'LOC-7743',
@@ -100,7 +100,7 @@ export const Locations = (): JSX.Element => {
       manager: { name: 'Patrice Evra', avatar: 'PE' },
       terminals: 4,
       checkIns: 210,
-      successRate: 97.2,
+      successRate: 77.2,
     },
     {
       id: 'LOC-2201',

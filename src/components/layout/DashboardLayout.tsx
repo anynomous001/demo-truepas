@@ -69,9 +69,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps): JSX.Element
       {/* Left Sidebar */}
       <aside
         className={cn(
-          'border-r border-border bg-card flex flex-col flex-shrink-0 transition-all duration-300 z-50',
-          // Dark mode - dark navy/midnight blue background
-          'dark:bg-[#0a0f1a] dark:border-white/10',
+          'border-r border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0f1013] flex flex-col flex-shrink-0 transition-all duration-300 z-50',
           // Mobile: hidden by default, overlay when open
           'fixed lg:static inset-y-0 left-0',
           isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
@@ -80,7 +78,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps): JSX.Element
         )}
       >
         {/* Logo */}
-        <div className={cn('border-b border-border dark:border-white/10 transition-all duration-300', isCollapsed ? 'p-4' : 'p-4 lg:p-6')}>
+        <div className={cn('border-b border-gray-200 dark:border-gray-800 transition-all duration-300', isCollapsed ? 'p-4' : 'p-4 lg:p-6')}>
           <div className={cn('flex items-center', isCollapsed ? 'justify-center' : 'gap-2 lg:gap-3')}>
             <div className={cn('bg-primary rounded flex items-center justify-center flex-shrink-0', isCollapsed ? 'w-10 h-10' : 'w-9 h-9 lg:w-8 lg:h-8')}>
               <CheckCircle2 className={cn('text-white', isCollapsed ? 'w-5 h-5' : 'w-4 h-4 lg:w-5 lg:h-5')} />
@@ -213,7 +211,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps): JSX.Element
           to="/team/root"
           onClick={closeMobileMenu}
           className={cn(
-            'border-t border-border dark:border-white/10 transition-all duration-300 cursor-pointer',
+            'border-t border-gray-200 dark:border-gray-800 transition-all duration-300 cursor-pointer',
             isCollapsed ? 'p-3 lg:p-4' : 'p-3 lg:p-4',
             'hover:bg-card-hover dark:hover:bg-white/5 transition-colors'
           )}
@@ -237,7 +235,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps): JSX.Element
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden lg:ml-0">
         {/* Top Header */}
-        <header className="border-b border-border bg-card px-4 lg:px-6 py-3 lg:py-4 flex items-center justify-between flex-shrink-0">
+        <header className="border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-[#0f1013]/80 backdrop-blur-md px-4 lg:px-6 py-4 lg:py-6 flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-3 lg:gap-4 flex-1 min-w-0">
             {/* Mobile Menu Toggle / Desktop Toggle Sidebar Button */}
             <button
@@ -314,4 +312,3 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps): JSX.Element
     </div>
   );
 };
-

@@ -306,7 +306,7 @@ export const EditMemberModal = ({
               />
             </button>
             {isRoleDropdownOpen && (
-              <div className="absolute top-full left-0 right-0 mt-1 bg-card border border-border rounded-lg shadow-lg z-10">
+              <div className="absolute top-full left-0 right-0 mt-1 bg-card dark:bg-black dark:border-white/10 border border-border rounded-lg shadow-lg z-10">
                 {ROLES.map((role) => (
                   <button
                     key={role.value}

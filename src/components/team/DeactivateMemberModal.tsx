@@ -61,7 +61,7 @@ export const DeactivateMemberModal = ({
           <button
             type="button"
             onClick={() => setIsImpactExpanded(!isImpactExpanded)}
-            className="w-full flex items-center justify-between p-4 bg-card hover:bg-background transition-colors"
+            className="w-full flex items-center justify-between p-4 bg-card dark:bg-black/50 hover:bg-background dark:hover:bg-black/70 transition-colors"
           >
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center">

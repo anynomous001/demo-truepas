@@ -52,7 +52,7 @@ export const InviteSuccessModal = ({
         </div>
 
         {/* Invitation Details */}
-        <Card className="bg-background border-border p-4 space-y-3">
+        <Card className="bg-background dark:bg-black dark:border-white/10 border-border p-4 space-y-3">
           <div>
             <p className="text-xs font-semibold text-text-secondary uppercase mb-1">
               EMAIL

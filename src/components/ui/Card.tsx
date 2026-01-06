@@ -13,7 +13,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
           // Light mode - normal card
           'bg-card border-border',
           // Dark mode - glassmorphism effect
-          'dark:bg-white/5 dark:backdrop-blur-md dark:border-white/10',
+          'dark:bg-gradient-to-br dark:from-white/[0.03] dark:to-white/[0.01] dark:backdrop-blur-md',
+          'dark:border-white/8',
           'dark:shadow-lg dark:shadow-black/20',
           className
         )}

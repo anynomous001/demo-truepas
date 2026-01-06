@@ -76,7 +76,7 @@ export const EditLocationModal = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80" onClick={handleClose}>
       <div
-        className="relative w-full max-w-2xl rounded-lg border border-border bg-card p-6 shadow-lg max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-2xl rounded-lg border border-border bg-card dark:bg-black dark:border-white/10 p-6 shadow-lg max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

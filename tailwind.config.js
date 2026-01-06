@@ -18,7 +18,9 @@ export default {
   				DEFAULT: 'hsl(var(--primary))',
   				foreground: 'hsl(var(--primary-foreground))'
   			},
-  			success: '#22c55e',
+  			success: '#10B981',
+  			danger: '#EF4444',
+  			warning: '#F59E0B',
   			'text-primary': 'var(--text-primary)',
   			'text-secondary': 'var(--text-secondary)',
   			border: 'hsl(var(--border))',

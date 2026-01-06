@@ -5,7 +5,7 @@ import App from './App';
 // Initialize theme before rendering
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />  // Store will initialize theme on first import
+    <App />
   </React.StrictMode>
 );
 
