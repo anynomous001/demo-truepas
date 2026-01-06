@@ -34,10 +34,10 @@ export const OnboardingLayout = ({ children, currentStep }: OnboardingLayoutProp
   return (
     <div className="h-screen bg-background flex overflow-hidden">
       {/* Sidebar - Fixed, non-scrollable */}
-      <aside className="w-80 h-screen border-r border-border bg-gradient-to-b from-blue-900/30 via-blue-800/20 to-blue-900/40 p-8 flex flex-col flex-shrink-0 overflow-hidden">
+      <aside className="w-80  h-screen border-r border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0f1013] p-8 flex flex-col flex-shrink-0 overflow-hidden">
         {/* Logo */}
-        <div className="mb-6 flex items-center gap-3 flex-shrink-0">
-          <div className="w-8 h-8 bg-card rounded-lg flex items-center justify-center border border-border">
+        <div className="mb-6 flex items-center gap-3 flex-shrink-0 ">
+          <div className="w-8 h-8 bg-card rounded-lg flex items-center justify-center border border-gray-200 dark:border-gray-800">
             <div className="w-6 h-6 bg-primary rounded flex items-center justify-center">
               <Shield className="w-4 h-4 text-white" />
             </div>
@@ -46,7 +46,7 @@ export const OnboardingLayout = ({ children, currentStep }: OnboardingLayoutProp
         </div>
 
         {/* Steps */}
-        <div className="flex-1 space-y-4 mb-2 overflow-hidden">
+        <div className="flex flex-col space-y-10 mb-2 overflow-hidden">
           {steps.map((step, index) => {
             const { completed, current } = getStepStatus(index);
             const isStep01 = step.number === '01';
@@ -58,7 +58,7 @@ export const OnboardingLayout = ({ children, currentStep }: OnboardingLayoutProp
                     {
                       'bg-primary border-primary text-white': current,
                       'bg-success border-success text-white': completed,
-                      'border-border text-text-secondary': !current && !completed,
+                      'border-gray-200 dark:border-gray-800 text-text-secondary': !current && !completed,
                     }
                   )}
                 >
@@ -89,11 +89,11 @@ export const OnboardingLayout = ({ children, currentStep }: OnboardingLayoutProp
         </div>
 
         {/* Testimonial Section - Takes up half the sidebar */}
-        <div className="flex-shrink-0 space-y-3 mt-4">
+        <div className="flex flex-col space-y-12 space-y-3 mt-10 ">
           {/* Testimonial Quote */}
           <div className="relative pl-4">
             <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary"></div>
-            <p className="text-sm text-text-primary leading-relaxed mb-3">
+            <p className="text-lg text-text-primary leading-relaxed mb-3">
               "Since switching to TruePas, our check-in times have dropped by 60%, and our guests love the seamless experience."
             </p>
             <p className="text-xs text-primary">
@@ -117,7 +117,7 @@ export const OnboardingLayout = ({ children, currentStep }: OnboardingLayoutProp
           </div>
 
           {/* Security Badges */}
-          <div className="flex items-center gap-6 pt-3 border-t border-border">
+          <div className="flex items-center gap-6 pt-10 border-t border-gray-200 dark:border-gray-800">
             <div className="flex items-center gap-2">
               <Lock className="w-4 h-4 text-text-primary" />
               <span className="text-xs text-text-primary">SOC2 Compliant</span>

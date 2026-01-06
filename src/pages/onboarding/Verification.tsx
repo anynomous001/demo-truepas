@@ -249,7 +249,7 @@ export const Verification = (): JSX.Element => {
                 </p>
                 <Button
                   variant="secondary"
-                  className="bg-green-500 hover:bg-green-600 text-white border-0"
+                  className="bg-green-500 hover:bg-green-600 text-white border-0 rounded-full"
                   disabled
                 >
                   <Check size={16} className="mr-2" />
@@ -323,7 +323,7 @@ export const Verification = (): JSX.Element => {
                 </p>
                 <Button
                   variant="secondary"
-                  className="bg-green-500 hover:bg-green-600 text-white border-0"
+                  className="bg-green-500 hover:bg-green-600 text-white border-0 rounded-full"
                   disabled
                 >
                   <Check size={16} className="mr-2" />
@@ -397,7 +397,7 @@ export const Verification = (): JSX.Element => {
             <div className="pt-4">
               <Button
                 size="lg"
-                className="w-full"
+                className="w-full rounded-full"
                 onClick={handleNextStep}
               >
                 Next Step
