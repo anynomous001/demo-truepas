@@ -23,9 +23,10 @@ interface AddDeviceModalProps {
   open: boolean;
   onClose: () => void;
   onSubmit: (data: AddDeviceFormData) => void;
+  preselectedLocation?: string;
 }
 
-export const AddDeviceModal = ({ open, onClose, onSubmit }: AddDeviceModalProps): JSX.Element | null => {
+export const AddDeviceModal = ({ open, onClose, onSubmit, preselectedLocation }: AddDeviceModalProps): JSX.Element | null => {
   const {
     register,
     handleSubmit,
@@ -38,6 +39,7 @@ export const AddDeviceModal = ({ open, onClose, onSubmit }: AddDeviceModalProps)
     defaultValues: {
       deviceId: 'T-001', // Auto-generated in real app
       deviceType: 'kiosk',
+      location: preselectedLocation || '',
     },
   });
 
@@ -126,30 +128,47 @@ export const AddDeviceModal = ({ open, onClose, onSubmit }: AddDeviceModalProps)
               </label>
               <div className="relative">
                 <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary pointer-events-none z-10" />
-                <select
-                  {...register('location')}
-                  className="w-full h-11 rounded-lg border border-border bg-background pl-10 pr-10 text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none"
-                >
-                  <option value="">Select location</option>
-                  {locations.map((loc) => (
-                    <option key={loc} value={loc}>
-                      {loc}
-                    </option>
-                  ))}
-                </select>
-                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-                  <svg
-                    className="w-5 h-5 text-text-secondary"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </div>
+                {preselectedLocation ? (
+                  <>
+                    <Input
+                      value={preselectedLocation}
+                      readOnly
+                      className="pl-10 pr-10 bg-background/50 cursor-not-allowed"
+                    />
+                    <Lock className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary pointer-events-none z-10" />
+                    <input type="hidden" {...register('location')} value={preselectedLocation} />
+                  </>
+                ) : (
+                  <>
+                    <select
+                      {...register('location')}
+                      className="w-full h-11 rounded-lg border border-border bg-background pl-10 pr-10 text-text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none"
+                    >
+                      <option value="">Select location</option>
+                      {locations.map((loc) => (
+                        <option key={loc} value={loc}>
+                          {loc}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                      <svg
+                        className="w-5 h-5 text-text-secondary"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                  </>
+                )}
               </div>
               {errors.location && (
                 <p className="text-sm text-red-500">{errors.location.message}</p>
+              )}
+              {preselectedLocation && (
+                <p className="text-xs text-text-secondary">Location is pre-selected for this location and cannot be changed.</p>
               )}
             </div>
 

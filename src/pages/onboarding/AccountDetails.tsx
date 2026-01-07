@@ -265,7 +265,7 @@ export const AccountDetails = (): JSX.Element => {
             <label className="flex items-start gap-3 cursor-pointer">
               <input
                 type="checkbox"
-                className="mt-1 rounded border-border bg-card"
+                className="mt-1 rounded border-gray-200 dark:border-gray-800 bg-card"
                 {...register('termsAccepted')}
               />
               <span className="text-sm text-text-secondary">
@@ -285,22 +285,23 @@ export const AccountDetails = (): JSX.Element => {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-between pt-6 border-t border-border">
+          <div className="flex items-center justify-between pt-6 border-t border-gray-200 dark:border-gray-800">
             <Button
               type="button"
               variant="secondary"
               onClick={() => navigate(ROUTES.HOME)}
+              className="rounded-full"
             >
               Back
             </Button>
-            <Button type="submit" size="lg">
+            <Button type="submit" size="lg" className="rounded-full">
               Create Account
             </Button>
           </div>
         </form>
 
         {/* Footer */}
-        <div className="flex items-center justify-between text-sm text-text-secondary pt-8 border-t border-border">
+        <div className="flex items-center justify-between text-sm text-text-secondary pt-8 border-t border-gray-200 dark:border-gray-800">
           <p>©2024 TruePas Inc. All rights reserved.</p>
           <div className="flex gap-6">
             <Link to="#" className="hover:text-text-primary">

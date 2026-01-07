@@ -5,7 +5,6 @@ import {
   Settings,
   Plus,
   MapPin,
-  Clock,
   Calendar,
   TrendingUp,
   CheckCircle2,
@@ -15,13 +14,18 @@ import {
   Wifi,
   WifiOff,
   AlertTriangle,
+  Fingerprint,
+  ChevronDown,
+  Filter,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
 import { EditLocationModal } from '../components/location/EditLocationModal';
+import { AddDeviceModal } from '../components/device/AddDeviceModal';
 import { ROUTES } from '../config/routes';
+import { cn } from '../lib/utils';
 
 interface Terminal {
   id: string;
@@ -35,6 +39,9 @@ interface Terminal {
 export const LocationDetails = (): JSX.Element => {
   const navigate = useNavigate();
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isAddDeviceModalOpen, setIsAddDeviceModalOpen] = useState(false);
+  const [terminalFilter, setTerminalFilter] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Mock data - in real app, this would come from API based on id
   const location = {
@@ -195,6 +202,11 @@ export const LocationDetails = (): JSX.Element => {
     }
   };
 
+  // Extract unique terminal descriptions (entry points) for filter
+  const uniqueTerminals = Array.from(
+    new Set(terminals.map((terminal) => terminal.description))
+  ).sort();
+
   return (
     <DashboardLayout>
       <div className="p-6">
@@ -231,7 +243,10 @@ export const LocationDetails = (): JSX.Element => {
                 <Settings size={16} />
                 Settings
               </Button>
-              <Button className="flex items-center gap-2 rounded-full">
+              <Button 
+                className="flex items-center gap-2 rounded-full"
+                onClick={() => setIsAddDeviceModalOpen(true)}
+              >
                 <Plus size={16} />
                 Add Device
               </Button>
@@ -286,8 +301,12 @@ export const LocationDetails = (): JSX.Element => {
           {/* Key Performance Indicators */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Total Scans */}
-            <Card>
-              <div className="flex items-start justify-between">
+            <Card className="relative overflow-hidden">
+              {/* Background Icon */}
+              <div className="absolute -top-4 -right-4 opacity-10 dark:opacity-5">
+                <Fingerprint className="w-40 h-40 text-gray" />
+              </div>
+              <div className="relative z-10 flex items-start justify-between">
                 <div className="flex-1">
                   <p className="text-sm text-text-secondary mb-1">Total Scans (Today)</p>
                   <p className="text-3xl font-bold text-text-primary">
@@ -298,41 +317,43 @@ export const LocationDetails = (): JSX.Element => {
                     <span>↑ {location.scansTrend}% vs yesterday</span>
                   </div>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                  <div className="grid grid-cols-2 gap-1">
-                    <div className="w-2 h-2 bg-blue-500 rounded"></div>
-                    <div className="w-2 h-2 bg-blue-500 rounded"></div>
-                    <div className="w-2 h-2 bg-blue-500 rounded"></div>
-                    <div className="w-2 h-2 bg-blue-500 rounded"></div>
-                  </div>
+                <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0 relative z-10">
+                  <Fingerprint className="w-6 h-6 text-white" />
                 </div>
               </div>
             </Card>
 
             {/* Success Rate */}
-            <Card>
-              <div className="flex items-start justify-between">
+            <Card className="relative overflow-hidden">
+              {/* Background Icon */}
+              <div className="absolute -top-4 -right-4 opacity-10 dark:opacity-5">
+                <CheckCircle2 className="w-40 h-40 text-gray" />
+              </div>
+              <div className="relative z-10 flex items-start justify-between">
                 <div className="flex-1">
                   <p className="text-sm text-text-secondary mb-1">Success Rate</p>
                   <p className="text-3xl font-bold text-text-primary">{location.successRate}%</p>
-                  <div className="mt-3">
-                    <div className="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-green-500 rounded-full transition-all"
-                        style={{ width: `${location.successRate}%` }}
-                      ></div>
-                    </div>
+                  {/* Progress Bar */}
+                  <div className="mt-3 w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2">
+                    <div
+                      className="bg-green-500 h-2 rounded-full transition-all duration-300"
+                      style={{ width: `${location.successRate}%` }}
+                    />
                   </div>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
-                  <CheckCircle2 className="w-6 h-6 text-green-500" />
+                <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0 relative z-10">
+                  <CheckCircle2 className="w-6 h-6 text-white" />
                 </div>
               </div>
             </Card>
 
             {/* Active Devices */}
-            <Card>
-              <div className="flex items-start justify-between">
+            <Card className="relative overflow-hidden">
+              {/* Background Icon */}
+              <div className="absolute -top-4 -right-4 opacity-10 dark:opacity-5">
+                <Smartphone className="w-40 h-40 text-gray " />
+              </div>
+              <div className="relative z-10 flex items-start justify-between">
                 <div className="flex-1">
                   <p className="text-sm text-text-secondary mb-1">Active Devices</p>
                   <p className="text-3xl font-bold text-text-primary">
@@ -340,8 +361,8 @@ export const LocationDetails = (): JSX.Element => {
                   </p>
                   <p className="text-sm text-green-500 mt-2">All systems operational</p>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                  <Smartphone className="w-6 h-6 text-purple-500" />
+                <div className="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center flex-shrink-0 relative z-10">
+                  <Smartphone className="w-6 h-6 text-white" />
                 </div>
               </div>
             </Card>
@@ -351,17 +372,45 @@ export const LocationDetails = (): JSX.Element => {
           <Card>
             <div className="space-y-4 flex flex-col h-[600px]">
               <div className="flex items-center justify-between flex-shrink-0">
-                <h3 className="text-lg font-semibold text-text-primary">Devices</h3>
+                <h3 className="text-lg font-semibold text-text-primary">Installed Devices</h3>
               </div>
 
-              {/* Search Bar */}
-              <div className="max-w-md flex-shrink-0">
+              {/* Filter and Search Bar */}
+              <div className="flex items-center gap-3 flex-shrink-0">
+                {/* Filter Dropdown */}
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary" />
-                  <Input
-                    placeholder="Search by ID or Name..."
-                    className="pl-10 bg-background"
-                  />
+                  <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary pointer-events-none z-10" />
+                  <select
+                    value={terminalFilter}
+                    onChange={(e) => setTerminalFilter(e.target.value)}
+                    className={cn(
+                      'h-11 pl-10 pr-10 rounded-lg border border-border bg-background',
+                      'text-text-primary text-sm',
+                      'focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent',
+                      'appearance-none cursor-pointer'
+                    )}
+                  >
+                    <option value="all">All Terminals</option>
+                    {uniqueTerminals.map((terminalName) => (
+                      <option key={terminalName} value={terminalName}>
+                        {terminalName}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary pointer-events-none" />
+                </div>
+
+                {/* Search Bar */}
+                <div className="flex-1 max-w-md">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary" />
+                    <Input
+                      placeholder="Search by ID or Name..."
+                      className="pl-10 bg-background"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -388,7 +437,24 @@ export const LocationDetails = (): JSX.Element => {
                     </tr>
                   </thead>
                   <tbody>
-                    {terminals.map((terminal) => (
+                    {terminals
+                      .filter((terminal) => {
+                        // Filter by terminal/entry point
+                        if (terminalFilter !== 'all' && terminal.description !== terminalFilter) {
+                          return false;
+                        }
+                        // Filter by search query
+                        if (searchQuery) {
+                          const query = searchQuery.toLowerCase();
+                          return (
+                            terminal.id.toLowerCase().includes(query) ||
+                            terminal.name.toLowerCase().includes(query) ||
+                            terminal.description.toLowerCase().includes(query)
+                          );
+                        }
+                        return true;
+                      })
+                      .map((terminal) => (
                       <tr
                         key={terminal.id}
                         onClick={() => navigate(`${ROUTES.DEVICE_DETAILS.replace(':id', terminal.id)}`)}
@@ -460,6 +526,18 @@ export const LocationDetails = (): JSX.Element => {
           expectedDailyVolume: location.expectedDailyVolume,
           operatingHours: location.operatingHours,
         }}
+      />
+
+      {/* Add Device Modal */}
+      <AddDeviceModal
+        open={isAddDeviceModalOpen}
+        onClose={() => setIsAddDeviceModalOpen(false)}
+        onSubmit={(data) => {
+          console.log('Adding new device to location:', data);
+          // TODO: Add device to location via API
+          setIsAddDeviceModalOpen(false);
+        }}
+        preselectedLocation={location.name}
       />
     </DashboardLayout>
   );

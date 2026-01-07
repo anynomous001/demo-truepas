@@ -13,7 +13,7 @@ import type { TaxValidationStatus } from '../../types/onboarding.types';
 // Reusable "Why is this happening?" section component
 const WhyThisMattersSection = (): JSX.Element => {
   return (
-    <div className="space-y-6 pt-8 border-t border-border">
+    <div className="space-y-6 pt-8 border-t border-gray-200 dark:border-gray-800">
       <div>
         <span className="inline-block px-3 py-1 bg-primary/20 text-primary text-xs font-medium rounded-full mb-4">
           WHY THIS MATTERS
@@ -63,7 +63,7 @@ const WhyThisMattersSection = (): JSX.Element => {
       </div>
 
       {/* Divider */}
-      <div className="border-t border-border"></div>
+      <div className="border-t border-gray-200 dark:border-gray-800"></div>
 
       {/* Resources */}
       <div className="space-y-4">
@@ -200,7 +200,7 @@ export const TaxValidation = (): JSX.Element => {
             <p className="text-text-secondary mb-6">
               Your tax ID has been verified and your account is ready to proceed.
             </p>
-            <Button size="lg" onClick={() => navigate(ROUTES.DASHBOARD)}>
+            <Button size="lg" className="rounded-full" onClick={() => navigate(ROUTES.DASHBOARD)}>
               Continue to Dashboard
             </Button>
           </Card>
@@ -237,7 +237,7 @@ export const TaxValidation = (): JSX.Element => {
               <Button
                 onClick={handleRetry}
                 size="lg"
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 rounded-full"
               >
                 <RefreshCw size={18} />
                 Retry Verification
@@ -246,7 +246,7 @@ export const TaxValidation = (): JSX.Element => {
                 variant="secondary"
                 onClick={() => navigate(ROUTES.ONBOARDING.ACCOUNT_DETAILS)}
                 size="lg"
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 rounded-full"
               >
                 <FileText size={18} />
                 Enter Different Tax ID
@@ -273,7 +273,7 @@ export const TaxValidation = (): JSX.Element => {
             <p className="text-text-secondary mb-6">
               Your tax ID is under manual review. We'll notify you once the verification is complete.
             </p>
-            <Button size="lg" onClick={() => navigate(ROUTES.HOME)}>
+            <Button size="lg" className="rounded-full" onClick={() => navigate(ROUTES.HOME)}>
               Return to Dashboard
             </Button>
           </Card>
@@ -359,6 +359,7 @@ export const TaxValidation = (): JSX.Element => {
           <div className="flex gap-3 justify-end">
             <Button
               variant="secondary"
+              className="rounded-full"
               onClick={() => {
                 setShowDialog(false);
                 setNewTaxId('');
@@ -367,6 +368,7 @@ export const TaxValidation = (): JSX.Element => {
               Cancel
             </Button>
             <Button
+              className="rounded-full"
               onClick={handleUpdateTaxId}
               disabled={!newTaxId.trim()}
             >

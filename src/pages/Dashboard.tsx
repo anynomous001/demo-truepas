@@ -14,14 +14,17 @@ import {
   CheckCircle2,
   Smartphone,
 } from 'lucide-react';
+import { useState } from 'react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
+import { AddDeviceModal } from '../components/device/AddDeviceModal';
 import { ROUTES } from '../config/routes';
 import { cn } from '../lib/utils';
 
 export const Dashboard = (): JSX.Element => {
   const navigate = useNavigate();
+  const [isAddDeviceModalOpen, setIsAddDeviceModalOpen] = useState(false);
 
   const handleInviteMember = () => {
     navigate(`${ROUTES.TEAM_MANAGEMENT}?invite=true`);
@@ -276,7 +279,12 @@ export const Dashboard = (): JSX.Element => {
                   <span className="hidden sm:inline">Invite Member</span>
                   <span className="sm:hidden">Invite</span>
                 </Button>
-                <Button variant="secondary" size="sm" className="flex items-center gap-2 rounded-full">
+                <Button 
+                  variant="secondary" 
+                  size="sm" 
+                  className="flex items-center gap-2 rounded-full"
+                  onClick={() => setIsAddDeviceModalOpen(true)}
+                >
                   <Plus size={16} />
                   <span className="hidden sm:inline">Add Terminal</span>
                   <span className="sm:hidden">Terminal</span>
@@ -405,7 +413,7 @@ export const Dashboard = (): JSX.Element => {
                           <tr
                             key={index}
                             onClick={() => navigate(ROUTES.LOCATION_DETAILS.replace(':id', location.id))}
-                            className="border-b border-border hover:bg-card/50 transition-colors cursor-pointer"
+                            className="border-b border-border hover:bg-gray-100/5 dark:hover:bg-red-300/5  transition-colors cursor-pointer"
                           >
                             <td className="py-4 px-4">
                               <div className="flex items-center gap-3">
@@ -467,7 +475,7 @@ export const Dashboard = (): JSX.Element => {
                       <div
                         key={index}
                         className={cn(
-                          'p-4 rounded-lg border',
+                          'p-4 rounded-lg border hover:bg-gray-100/20 dark:hover:bg-card-hover/20 transition-colors cursor-pointer',
                           getAlertColor(alert.type)
                         )}
                       >
@@ -496,6 +504,17 @@ export const Dashboard = (): JSX.Element => {
             </div>
           </div>
       </div>
+
+      {/* Add Device Modal */}
+      <AddDeviceModal
+        open={isAddDeviceModalOpen}
+        onClose={() => setIsAddDeviceModalOpen(false)}
+        onSubmit={(data) => {
+          console.log('Adding new device:', data);
+          // TODO: Add device via API
+          setIsAddDeviceModalOpen(false);
+        }}
+      />
     </DashboardLayout>
   );
 };

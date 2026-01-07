@@ -67,7 +67,7 @@
   .dark {
     --background: 220 10% 5%;
     --card: 220 10% 7%;
-    --card-hover: #1f2937;
+    --card-hover: rgba(255, 255, 255, 0.05);
     --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
     --border: 220 13% 18%;
