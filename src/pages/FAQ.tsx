@@ -179,10 +179,10 @@ export const FAQ = (): JSX.Element => {
               const feedback = helpfulFeedback[faq.id];
 
               return (
-                <Card key={faq.id} className="overflow-hidden">
+                <Card key={faq.id} className="overflow-hidden hover:bg-card-hover transition-colors">
                   <button
                     onClick={() => toggleExpanded(faq.id)}
-                    className="w-full flex items-center gap-4 p-6 text-left hover:bg-card-hover transition-colors"
+                    className="w-full flex items-center gap-4  text-left"
                   >
                     <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
                       <Icon className="w-5 h-5 text-primary" />
@@ -199,15 +199,15 @@ export const FAQ = (): JSX.Element => {
                   </button>
 
                   {isExpanded && (
-                    <div className="px-6 pb-6 space-y-4 border-t border-border">
-                      <p className="text-sm text-text-secondary leading-relaxed pt-4">
+                    <div className="px-2 pb-4 space-y-3 border-t border-border">
+                      <p className="text-sm text-text-secondary leading-relaxed pt-3">
                         {faq.answer}
                       </p>
 
                       {/* Feedback Section */}
                       {!feedback && (
-                        <div className="pt-4 border-t border-border">
-                          <p className="text-sm font-medium text-text-primary mb-3">
+                        <div className="pt-3 border-t border-border">
+                          <p className="text-sm font-medium text-text-primary mb-2">
                             WAS THIS HELPFUL?
                           </p>
                           <div className="flex items-center gap-3">
@@ -240,7 +240,7 @@ export const FAQ = (): JSX.Element => {
                       )}
 
                       {feedback && (
-                        <div className="pt-4 border-t border-border">
+                        <div className="pt-1 border-t border-border">
                           <p className="text-sm text-text-secondary">
                             Thank you for your feedback!
                           </p>

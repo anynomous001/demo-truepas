@@ -5,7 +5,6 @@ import {
   Settings,
   Plus,
   MapPin,
-  Clock,
   Calendar,
   TrendingUp,
   CheckCircle2,
@@ -16,13 +15,17 @@ import {
   WifiOff,
   AlertTriangle,
   Fingerprint,
+  ChevronDown,
+  Filter,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
 import { EditLocationModal } from '../components/location/EditLocationModal';
+import { AddDeviceModal } from '../components/device/AddDeviceModal';
 import { ROUTES } from '../config/routes';
+import { cn } from '../lib/utils';
 
 interface Terminal {
   id: string;
@@ -36,6 +39,9 @@ interface Terminal {
 export const LocationDetails = (): JSX.Element => {
   const navigate = useNavigate();
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isAddDeviceModalOpen, setIsAddDeviceModalOpen] = useState(false);
+  const [terminalFilter, setTerminalFilter] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Mock data - in real app, this would come from API based on id
   const location = {
@@ -196,6 +202,11 @@ export const LocationDetails = (): JSX.Element => {
     }
   };
 
+  // Extract unique terminal descriptions (entry points) for filter
+  const uniqueTerminals = Array.from(
+    new Set(terminals.map((terminal) => terminal.description))
+  ).sort();
+
   return (
     <DashboardLayout>
       <div className="p-6">
@@ -232,7 +243,10 @@ export const LocationDetails = (): JSX.Element => {
                 <Settings size={16} />
                 Settings
               </Button>
-              <Button className="flex items-center gap-2 rounded-full">
+              <Button 
+                className="flex items-center gap-2 rounded-full"
+                onClick={() => setIsAddDeviceModalOpen(true)}
+              >
                 <Plus size={16} />
                 Add Device
               </Button>
@@ -358,17 +372,45 @@ export const LocationDetails = (): JSX.Element => {
           <Card>
             <div className="space-y-4 flex flex-col h-[600px]">
               <div className="flex items-center justify-between flex-shrink-0">
-                <h3 className="text-lg font-semibold text-text-primary">Devices</h3>
+                <h3 className="text-lg font-semibold text-text-primary">Installed Devices</h3>
               </div>
 
-              {/* Search Bar */}
-              <div className="max-w-md flex-shrink-0">
+              {/* Filter and Search Bar */}
+              <div className="flex items-center gap-3 flex-shrink-0">
+                {/* Filter Dropdown */}
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary" />
-                  <Input
-                    placeholder="Search by ID or Name..."
-                    className="pl-10 bg-background"
-                  />
+                  <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary pointer-events-none z-10" />
+                  <select
+                    value={terminalFilter}
+                    onChange={(e) => setTerminalFilter(e.target.value)}
+                    className={cn(
+                      'h-11 pl-10 pr-10 rounded-lg border border-border bg-background',
+                      'text-text-primary text-sm',
+                      'focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent',
+                      'appearance-none cursor-pointer'
+                    )}
+                  >
+                    <option value="all">All Terminals</option>
+                    {uniqueTerminals.map((terminalName) => (
+                      <option key={terminalName} value={terminalName}>
+                        {terminalName}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary pointer-events-none" />
+                </div>
+
+                {/* Search Bar */}
+                <div className="flex-1 max-w-md">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary" />
+                    <Input
+                      placeholder="Search by ID or Name..."
+                      className="pl-10 bg-background"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -395,7 +437,24 @@ export const LocationDetails = (): JSX.Element => {
                     </tr>
                   </thead>
                   <tbody>
-                    {terminals.map((terminal) => (
+                    {terminals
+                      .filter((terminal) => {
+                        // Filter by terminal/entry point
+                        if (terminalFilter !== 'all' && terminal.description !== terminalFilter) {
+                          return false;
+                        }
+                        // Filter by search query
+                        if (searchQuery) {
+                          const query = searchQuery.toLowerCase();
+                          return (
+                            terminal.id.toLowerCase().includes(query) ||
+                            terminal.name.toLowerCase().includes(query) ||
+                            terminal.description.toLowerCase().includes(query)
+                          );
+                        }
+                        return true;
+                      })
+                      .map((terminal) => (
                       <tr
                         key={terminal.id}
                         onClick={() => navigate(`${ROUTES.DEVICE_DETAILS.replace(':id', terminal.id)}`)}
@@ -467,6 +526,18 @@ export const LocationDetails = (): JSX.Element => {
           expectedDailyVolume: location.expectedDailyVolume,
           operatingHours: location.operatingHours,
         }}
+      />
+
+      {/* Add Device Modal */}
+      <AddDeviceModal
+        open={isAddDeviceModalOpen}
+        onClose={() => setIsAddDeviceModalOpen(false)}
+        onSubmit={(data) => {
+          console.log('Adding new device to location:', data);
+          // TODO: Add device to location via API
+          setIsAddDeviceModalOpen(false);
+        }}
+        preselectedLocation={location.name}
       />
     </DashboardLayout>
   );
